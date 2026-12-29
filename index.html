@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>Aura Animation Studio</title>
+<style>
+button,select,summary,input:not([type=checkbox],[type=radio]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}
+:root{--bg:#fff7e8;--panel:#ffffff;--panel2:#fff1d6;--ink:#1d214f;--muted:#62668c;--line:#ead9bd;--nav:#171a3d;--navink:#eef0ff;--coral:#ff6b5e;--teal:#00a99d;--sun:#ffb703;--violet:#6c5ce7;--pink:#ef476f;--good:#12805c;--bad:#c0392b;--shadow:0 10px 30px rgba(29,33,79,.12);--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12142e;--panel:#1d2046;--panel2:#262a57;--ink:#f2f3ff;--muted:#b9bde0;--line:#383d73;--nav:#0d0f27;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+body{margin:0;font-family:ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 500px at 90% -10%,rgba(255,183,3,.35),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(0,169,157,.22),transparent 60%),var(--bg);color:var(--ink)}
+a{color:var(--violet)} button{font:inherit;cursor:pointer}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--nav);color:var(--navink);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:26px;font-weight:900;line-height:1.05}.logo span{color:var(--sun)}
+.tag{color:#b9bde0;font-size:13px;margin:8px 0 18px;line-height:1.45}
+nav{display:grid;gap:6px}nav button{text-align:left;background:transparent;border:0;color:var(--navink);padding:10px 12px;border-radius:12px;font-weight:650}
+nav button:hover{background:#262a57}nav button.active{background:linear-gradient(90deg,var(--coral),var(--pink));color:#fff}
+.sidebox{margin-top:18px;background:#22265a;border:1px solid #383d73;border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+main{padding:24px;max-width:1280px;width:100%;margin:0 auto}
+.top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(28px,4vw,44px);margin:0;line-height:1.05}h2{margin:0 0 10px;font-size:24px}h3{margin:0 0 8px}
+.sub{color:var(--muted);line-height:1.55;max-width:760px}
+.pill{color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:700}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;font-weight:800}
+.btn.primary{background:linear-gradient(90deg,var(--coral),var(--pink));color:#fff}.btn.teal{background:var(--teal);color:#fff}.btn.sun{background:var(--sun);color:#3a2a00}.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat{font-size:34px;font-weight:900}.label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.panel{display:none}.panel.active{display:block}
+label{font-weight:750;font-size:14px;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:750}.chip.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.col{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:180px}.col h3{font-size:15px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.job b{display:block;margin-bottom:4px}.small{font-size:13px;color:var(--muted);line-height:1.5}
+.bar{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral))}
+.scene{overflow:hidden;padding:0}.scene .art{height:150px}.scene .body{padding:16px}
+svg{display:block;width:100%;height:100%}
+.timeline{display:grid;gap:10px}.track{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center}.clips{display:flex;gap:6px;flex-wrap:wrap}.clip{padding:10px;border-radius:10px;color:#fff;font-weight:750;font-size:13px;flex:1;min-width:92px;text-align:center}
+.chat{max-height:300px;overflow:auto;display:grid;gap:10px;margin:14px 0}.msg{padding:12px;border-radius:14px;background:var(--panel2);line-height:1.5}.msg.me{background:var(--violet);color:#fff;margin-left:12%}.msg.ai{margin-right:12%}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}.check li{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);line-height:1.5}
+.toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel2)}
+.modal{position:fixed;inset:0;background:rgba(10,10,30,.62);display:none;place-items:center;padding:18px;z-index:50}.modal.open{display:grid}.sheet{background:var(--panel);color:var(--ink);max-width:720px;width:100%;max-height:90vh;overflow:auto;border-radius:22px;padding:22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:999px;font-weight:750;z-index:60;display:none;max-width:92vw;text-align:center}
+.notice{border:1px solid var(--sun);background:rgba(255,183,3,.14);padding:14px;border-radius:14px;line-height:1.55}
+.price{font-size:36px;font-weight:900}.plan.pop{outline:3px solid var(--coral)}
+.kbd{font-family:ui-monospace,monospace;background:var(--panel2);padding:2px 6px;border-radius:6px}
+
+.auth{position:fixed;inset:0;overflow:auto;z-index:40;padding:26px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:radial-gradient(900px 500px at 90% -10%,rgba(255,183,3,.4),transparent 60%),radial-gradient(800px 500px at -10% 25%,rgba(0,169,157,.25),transparent 60%),var(--bg)}
+.authWrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;gap:24px;align-items:start}
+.authPitch h1{font-size:clamp(34px,5vw,56px)}
+.authPitch .logo{color:var(--ink);margin-bottom:18px}
+.feat{display:grid;gap:12px;margin-top:20px}.feat div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;line-height:1.5;box-shadow:var(--shadow)}
+.authCard{padding:24px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:8px}
+.tabs button{border:0;background:transparent;color:var(--ink);border-radius:10px;padding:11px;font-weight:850}.tabs button.on{background:linear-gradient(90deg,var(--coral),var(--pink));color:#fff}
+.planChoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.planChoice{margin:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--panel2);cursor:pointer;line-height:1.45}
+.planChoice input,.roleChoice input,.termsRow input{width:auto;min-height:auto;margin-right:8px;accent-color:var(--pink)}
+.planChoice:has(input:checked){outline:3px solid var(--coral);background:var(--panel)}
+.roleChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.roleChoice{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2);cursor:pointer;line-height:1.4}
+.roleChoice:has(input:checked){outline:3px solid var(--teal);background:var(--panel)}
+.termsRow{display:flex;gap:4px;align-items:flex-start;margin:16px 0;font-weight:650;line-height:1.5}
+.err{color:var(--bad);font-weight:750;line-height:1.5;min-height:1.5em;margin:10px 0}
+.accountChip{display:flex;gap:11px;align-items:center;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px 14px 8px 8px;box-shadow:var(--shadow)}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sun),var(--pink));color:#fff;font-weight:900;flex:none}
+.accountChip b{display:block;line-height:1.2}.accountChip span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.checkItem{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.checkItem .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);font-weight:900;flex:none}
+.checkItem.done{opacity:.72}.checkItem.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.acctRow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel2)}
+@media(max-width:880px){.authWrap{grid-template-columns:1fr}.auth{padding:16px 12px}}
+@media(max-width:560px){.planChoices,.roleChoices{grid-template-columns:1fr}.authCard{padding:18px}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:1fr 1fr}.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){main{padding:16px}.g2,.g3,.g4,.board{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.track{grid-template-columns:1fr}.msg.me,.msg.ai{margin:0}table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:6px 0}}
+</style></head>
+<body>
+<div class="auth" id="authScreen">
+<div class="authWrap">
+<section class="authPitch">
+<div class="logo">Aura <span>Animation</span> Studio</div>
+<h1>Your studio for long animated stories.</h1>
+<p class="sub" style="font-size:17px">Create a client account, pick your niche and plan, and start fresh with your own workspace — viral idea search, 5-minute to 1-hour episodes, an automatic editor, and publishing with a preview before anything posts.</p>
+<div class="feat">
+<div><b>🔥 Niche → viral ideas</b><br><span class="small">Search proven formats for your audience, including Pinterest inspiration with a rights check.</span></div>
+<div><b>🎬 Long videos, automatic editor</b><br><span class="small">Chapters, locked characters, storyboard, voice, music and captions assembled for you.</span></div>
+<div><b>💰 Plans with clear caps</b><br><span class="small">Free 50 credits · Creator 600 · Studio 2,000 · Agency 6,000. Credits, episode length and character caps are enforced in the app.</span></div>
+</div>
+<p class="small" style="margin-top:16px">Just looking? Explore the sample workspace first — your own account always starts fresh, with no sample projects attached.</p>
+</section>
+<section class="card authCard" aria-label="Client account">
+<div class="tabs" role="tablist">
+<button type="button" id="tabSignup" class="on" onclick="showAuth('signup')">Sign Up</button>
+<button type="button" id="tabSignin" onclick="showAuth('signin')">Sign In</button>
+</div>
+
+<form id="signupForm" onsubmit="return doSignup(event)" novalidate>
+<h2>Create your client account</h2>
+<p class="small">Set up your workspace/studio, niche, plan and role. You can switch accounts or start fresh at any time.</p>
+<label for="suName">Full name</label><input id="suName" autocomplete="name" placeholder="e.g. Adaeze Okafor">
+<label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" placeholder="you@studio.com">
+<label for="suPassword">Password</label>
+<div style="display:flex;gap:8px"><input id="suPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn ghost" type="button" onclick="togglePw('suPassword',this)">Show</button></div>
+<label for="suWorkspace">Workspace / studio name</label><input id="suWorkspace" placeholder="e.g. Rainbow Tales Studio">
+<label for="suNiche">Niche</label><select id="suNiche">
+<option>Kindness &amp; courage</option><option>Numbers &amp; counting</option><option>ABC &amp; phonics</option><option>Bedtime calm</option><option>Animals &amp; nature</option><option>Healthy habits</option><option>Colours &amp; shapes</option><option>Songs &amp; nursery rhymes</option><option>Space &amp; science</option><option>Feelings &amp; friendship</option></select>
+<label>Plan</label>
+<div class="planChoices">
+<label class="planChoice"><input type="radio" name="suPlan" value="Free"><b>Free — €0</b><br><span class="small">50 credits/mo · episodes up to 10 min · 3 characters</span></label>
+<label class="planChoice"><input type="radio" name="suPlan" value="Creator" checked><b>Creator — €19.99/mo</b><br><span class="small">600 credits/mo · up to 30 min · 10 characters</span></label>
+<label class="planChoice"><input type="radio" name="suPlan" value="Studio"><b>Studio — €49.99/mo</b><br><span class="small">2,000 credits/mo · up to 60 min · 30 characters</span></label>
+<label class="planChoice"><input type="radio" name="suPlan" value="Agency"><b>Agency — €99.99/mo</b><br><span class="small">6,000 credits/mo · up to 60 min · 100 characters</span></label>
+</div>
+<label>Your role</label>
+<div class="roleChoices">
+<label class="roleChoice"><input type="radio" name="suRole" value="Creator" checked><b>Creator</b><br><span class="small">Full create, render &amp; publish</span></label>
+<label class="roleChoice"><input type="radio" name="suRole" value="Editor"><b>Editor</b><br><span class="small">Create &amp; edit episodes</span></label>
+<label class="roleChoice"><input type="radio" name="suRole" value="Viewer"><b>Viewer</b><br><span class="small">Read-only access</span></label>
+</div>
+<label class="termsRow"><input type="checkbox" id="suTerms"><span>I agree to the Terms of Service and Privacy Policy, and I will only publish original or properly licensed stories, media and music.</span></label>
+<p class="err" id="suError" role="alert"></p>
+<button class="btn primary" type="submit" style="width:100%">Create account &amp; start fresh</button>
+<p class="small">Already have an account? <a href="#" onclick="showAuth('signin');return false">Sign in</a></p>
+</form>
+
+<form id="signinForm" onsubmit="return doSignin(event)" novalidate style="display:none">
+<h2>Welcome back</h2>
+<p class="small">Sign in to your workspace. Accounts created on this page are kept in this tab only — export your workspace from Config to keep a copy, and connect your auth/billing backend for sign-in across devices.</p>
+<label for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="email" placeholder="you@studio.com">
+<label for="siPassword">Password</label>
+<div style="display:flex;gap:8px"><input id="siPassword" type="password" autocomplete="current-password" placeholder="Your password"><button class="btn ghost" type="button" onclick="togglePw('siPassword',this)">Show</button></div>
+<p class="err" id="siError" role="alert"></p>
+<button class="btn primary" type="submit" style="width:100%">Sign in</button>
+<p class="small">New to Aura? <a href="#" onclick="showAuth('signup');return false">Create a client account</a></p>
+</form>
+
+<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">
+<button class="btn ghost" type="button" style="width:100%" onclick="enterSample()">Explore the sample workspace</button>
+<p class="small">Sample projects are only for exploring. Signing up — or pressing Start fresh — gives you a clean workspace with a first-run checklist.</p>
+</div>
+</section>
+</div></div>
+
+<div class="layout">
+<aside>
+<div class="logo">Aura <span>Animation</span> Studio</div>
+<p class="tag">Long animated stories for kids &amp; families — 5 minutes to 1 hour, with an automatic editor.</p>
+<nav id="nav"></nav>
+<div class="sidebox"><b id="sideWorkspace">Sample workspace</b><br><span id="sideAccount">Explore with sample projects, then sign up to start fresh with your own.</span><br><br><span class="pill" id="creditPill">Credits</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" onclick="openAccount()">Switch account</button><button class="btn sun" onclick="openAccount(true)">Start fresh</button></div></div>
+</aside>
+<main>
+<div class="top">
+<div><h1 id="pageTitle">Dashboard</h1><p class="sub" id="pageSub">Your production board for animated long videos.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button class="accountChip" id="accountChip" onclick="openAccount()" aria-label="Account, switch account or start fresh"><span class="avatar" id="acctAvatar">S</span><span><b id="acctName">Sample workspace</b><span id="acctMeta">Creator plan · Creator role</span></span></button>
+<button class="btn ghost" onclick="openAccount(true)">Start fresh</button>
+<button class="btn primary edit-only" onclick="go('ideas')">✦ Find viral ideas</button>
+</div></div>
+<div id="viewerNote" class="notice" style="display:none;margin-bottom:16px">Viewer role is read-only. Sign in or switch to a Creator or Editor account to create, edit, render or publish.</div>
+
+<!-- DASHBOARD -->
+<section class="panel active" id="panel-dashboard">
+<div class="card" id="checklistCard" style="display:none;margin-bottom:16px"></div>
+<div class="grid g4">
+<div class="card"><div class="label">In production</div><div class="stat" id="statProd">8</div><p class="small" id="statProdNote">Sample workspace projects across every stage.</p></div>
+<div class="card"><div class="label">Minutes planned</div><div class="stat" id="statMins">110</div><p class="small">Long-video pipeline, 5–60 min per episode.</p></div>
+<div class="card"><div class="label">Credits left</div><div class="stat" id="statCredits">—</div><div class="bar"><i id="creditBar"></i></div><p class="small" id="creditText"></p></div>
+<div class="card"><div class="label">Render queue</div><div class="stat" id="statQueue">3</div><p class="small">Jobs wait honestly until a GPU or video API is connected in Config.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Production board</h2><p class="sub">Research first, then story, storyboard, automatic edit, render and publish — one flow for every episode.</p>
+<div class="board" id="board"></div></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card" id="nextMove"></div>
+<div class="card"><h3>How Aura works</h3><ol class="small" style="line-height:1.8"><li>Pick a niche → search viral formats</li><li>Generate story, characters &amp; storyboard</li><li>Automatic editor assembles voice, music, captions</li><li>Preview → render → schedule &amp; monetise</li></ol></div>
+</div></section>
+
+<!-- IDEAS -->
+<section class="panel" id="panel-ideas">
+<div class="card"><h2>Niches &amp; viral ideas</h2><p class="sub">Pick a niche first — Aura then searches proven formats for that audience and turns them into original episode ideas. Always make the story your own; never copy another creator’s script, characters or footage.</p>
+<label>1 · Choose a niche</label><div class="chips" id="niches"></div>
+<div class="grid g3">
+<div><label>Age group</label><select id="age"><option>2–4 years</option><option selected>4–7 years</option><option>7–10 years</option><option>Family</option></select></div>
+<div><label>Video length</label><select id="ideaLen"><option>5 minutes</option><option selected>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>60 minutes</option></select></div>
+<div><label>Format</label><select id="ideaFmt"><option>Story adventure</option><option>Learn &amp; sing</option><option>Bedtime calm</option><option>Quiz &amp; play-along</option><option> moral tale</option></select></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn primary edit-only" onclick="searchIdeas()">Search viral ideas</button>
+<button class="btn ghost" onclick="pinterestIdeas()">Search Pinterest inspiration ↗</button>
+</div>
+<p class="small">Pinterest opens in a new tab for moodboards and format inspiration. Confirm you own or have a licence for anything you reuse — unconfirmed pins cannot be rendered or published from Aura.</p>
+</div>
+<div class="grid g3" id="ideaGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- STORY -->
+<section class="panel" id="panel-story">
+<div class="grid g2">
+<div class="card"><h2>Create story</h2>
+<label>Working title</label><input id="storyTitle" value="The Brave Little Lighthouse">
+<label>Niche</label><input id="storyNiche" value="Kindness &amp; courage">
+<label>Lesson / moral</label><input id="storyMoral" value="Being brave means helping even when you feel small">
+<label>Target length (minutes)</label><input id="storyMins" type="number" min="5" max="60" value="12">
+<label>Story seed</label><textarea id="storySeed">A small lighthouse on a windy island loses its light on the night the baby turtles hatch, and must ask friends for help.</textarea>
+<button class="btn primary edit-only" style="margin-top:14px" onclick="genStory()">Generate story outline</button>
+<p class="small">Uses your configured story model (Muse / Gemini / Groq / Ollama). With no key connected, Aura builds a local outline you can edit.</p></div>
+<div class="card"><h2>Outline</h2><div id="outline"><p class="small">Generate an outline to see chapters, hooks and scene beats sized for your target length.</p></div></div>
+</div></section>
+
+<!-- CHARACTERS -->
+<section class="panel" id="panel-characters">
+<div class="top"><div><h2>Characters</h2><p class="sub">Lock a reference look, outfit, colours and voice so every scene stays consistent across a long video and a whole series.</p></div>
+<button class="btn primary edit-only" onclick="addCharacter()">+ Add character</button></div>
+<div class="grid g3" id="charGrid"></div>
+</section>
+
+<!-- STORYBOARD -->
+<section class="panel" id="panel-storyboard">
+<div class="card"><h2>Storyboard</h2><p class="sub">Approve or regenerate each scene on its own — no need to redo the whole episode. Preview before anything renders.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="preview('Storyboard preview','6 scenes · 12 minutes · 16:9 · captions on · music: gentle piano')">Preview storyboard</button>
+<button class="btn teal edit-only" onclick="queueRender('The Brave Little Lighthouse — 12 min')">Queue render</button></div></div>
+<div class="grid g3" id="sceneGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- EDITOR -->
+<section class="panel" id="panel-editor">
+<div class="card"><h2>Automatic editor</h2><p class="sub">Aura assembles scenes, narration, music, sound effects and captions on a timeline. Ask the chat editor for changes in plain words.</p>
+<label>Playhead — <span id="playLabel">00:00</span> / 12:00</label>
+<input type="range" min="0" max="720" value="90" id="playhead" oninput="movePlayhead(this.value)">
+<div class="timeline" id="timeline" style="margin-top:14px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn ghost" onclick="preview('Automatic edit preview','12:00 · voice -14 LUFS · captions burned-in + SRT · music ducked under narration')">Preview edit</button>
+<button class="btn teal edit-only" onclick="queueRender('Automatic edit — 12 min final')">Render final</button>
+<button class="btn sun edit-only" onclick="editorAction('Captions refreshed from narration with Whisper timing.')">Refresh captions</button>
+</div></div>
+<div class="card" style="margin-top:16px"><h3>Chat editor</h3>
+<div class="chips"><button class="chip" onclick="quickEdit('Make the music quieter under the voice')">Music quieter</button><button class="chip" onclick="quickEdit('Add big friendly captions')">Big captions</button><button class="chip" onclick="quickEdit('Trim pauses and tighten scene 3')">Trim pauses</button><button class="chip" onclick="quickEdit('Add a subscribe reminder at the end')">End reminder</button></div>
+<div class="chat" id="chat"><div class="msg ai">Hi! Tell me what to change — for example “make the music quieter”, “add captions”, or “trim scene 3”. I’ll apply it to the timeline and show you a preview before rendering.</div></div>
+<div style="display:flex;gap:10px"><input id="chatInput" placeholder="Ask the editor…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary edit-only" onclick="sendChat()">Send</button></div>
+</div></section>
+
+<!-- LONG VIDEO -->
+<section class="panel" id="panel-long">
+<div class="grid g2">
+<div class="card"><h2>Long Video Builder</h2><p class="sub">Plan 5-minute to 1-hour episodes properly: chapters keep retention up, scenes render in batches, and credits are known before you start.</p>
+<label>Episode length: <b id="longLabel">20 minutes</b></label>
+<input type="range" min="5" max="60" step="1" value="20" id="longMins" oninput="calcLong()">
+<div class="grid g2">
+<div><label>Scene length (seconds)</label><select id="sceneSecs" onchange="calcLong()"><option>6</option><option selected>8</option><option>10</option><option>15</option></select></div>
+<div><label>Quality</label><select id="quality" onchange="calcLong()"><option>720p fast</option><option selected>1080p</option><option>4K</option></select></div>
+</div>
+<div id="longCalc" style="margin-top:16px"></div>
+<button class="btn primary edit-only" onclick="batchQueue()">Add chapters to batch queue</button></div>
+<div class="card"><h3>Chapter plan</h3><div id="chapters"></div>
+<h3 style="margin-top:18px">Batch queue</h3><div id="batch"><p class="small">No batches yet. Add chapters and Aura renders them in order, retrying failed scenes only.</p></div></div>
+</div></section>
+
+<!-- RENDER -->
+<section class="panel" id="panel-render">
+<div class="card"><h2>Render Queue</h2><div class="notice"><b>Honest queue:</b> jobs stay queued until a GPU worker or video API is connected in Config. Aura never pretends a render finished. Connect Wan 2.2 / LTX-2.5 locally, or add an API key, then press “Start queue”.</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="btn teal edit-only" onclick="startQueue()">Start queue</button><button class="btn ghost" onclick="go('config')">Connect GPU / API</button></div>
+<div id="renderList"></div></div>
+</section>
+
+<!-- LIBRARY -->
+<section class="panel" id="panel-library">
+<div class="card"><h2>Library</h2><p class="sub">Your episodes, music, voices and inspiration. Pinterest finds live here with a rights status — confirm rights before use.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="pinterestIdeas()">Find free clips &amp; graphics on Pinterest ↗</button><button class="btn ghost" onclick="toast('Use Pixabay / Pexels licences in Config for free music and clips.')">Free media sources</button></div></div>
+<div class="grid g3" id="libGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- SERIES -->
+<section class="panel" id="panel-series">
+<div class="grid g2">
+<div class="card"><h2>Series Automation</h2><p class="sub">Turn a winning format into a series: same characters, new lesson each episode, queued on your cadence.</p>
+<label>Series name</label><input id="seriesName" value="Lighthouse Friends">
+<label>Episodes per week</label><select id="seriesCadence"><option>1</option><option selected>2</option><option>3</option><option>5</option></select>
+<label>Episode length</label><select id="seriesLen"><option>10 minutes</option><option selected>15 minutes</option><option>30 minutes</option></select>
+<div class="toggle"><span><b>Auto-queue next episode</b><br><span class="small">After you approve the previous storyboard</span></span><button class="btn ghost" id="autoToggle" onclick="flip(this)">On</button></div>
+<button class="btn primary edit-only" onclick="planSeries()">Plan next 4 episodes</button></div>
+<div class="card"><h3>Upcoming episodes</h3><div id="seriesList"><p class="small">Plan a series to see the next episodes with lessons and hooks.</p></div></div>
+</div></section>
+
+<!-- PUBLISH -->
+<section class="panel" id="panel-publish">
+<div class="grid g2">
+<div class="card"><h2>Publish / Schedule</h2>
+<label>Episode title</label><input id="pubTitle" value="The Brave Little Lighthouse 🗼 A Story About Courage | 12-Minute Kids Story">
+<label>Channel</label><select id="pubChannel"><option>YouTube</option><option>Facebook Page</option><option>TikTok</option><option>Instagram</option><option>Pinterest</option></select>
+<label>Facebook Page URL (link, not a handle)</label><input id="fbUrl" placeholder="https://www.facebook.com/YourPageName">
+<p class="small">Facebook needs the full Page link/URL — a @handle alone will be rejected.</p>
+<label>Schedule</label><input type="datetime-local" id="pubWhen">
+<div class="toggle"><span><b>Made for kids</b><br><span class="small">Comments off, no personalised ads, end screens limited</span></span><button class="btn ghost" id="kidsToggle" onclick="flip(this)">On</button></div>
+<div class="toggle"><span><b>Pinterest / borrowed media rights confirmed</b><br><span class="small">Required before scheduling anything using outside clips or pins</span></span><button class="btn ghost" id="rightsToggle" onclick="flip(this)">Off</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn ghost" onclick="publishPreview()">Preview post</button>
+<button class="btn primary edit-only" onclick="schedulePost()">Schedule post</button></div></div>
+<div class="card"><h3>Made-for-kids safety</h3><ul class="check">
+<li>✅ Mark “made for kids” truthfully on YouTube — it changes ads, comments and notifications.</li>
+<li>✅ No scary jump-cuts, dares, or “buy this” pressure aimed at children.</li>
+<li>✅ Original characters and music, or licences saved in Library.</li>
+<li>✅ Captions on, volume gentle, no flashing sequences.</li>
+<li>✅ A grown-up reviews every episode before it publishes.</li></ul>
+<h3 style="margin-top:18px">Scheduled</h3><div id="scheduled"><p class="small">Nothing scheduled yet in this session.</p></div></div>
+</div></section>
+
+<!-- ANALYTICS -->
+<section class="panel" id="panel-analytics">
+<div class="grid g4">
+<div class="card"><div class="label" id="anViewsLabel">Views (sample)</div><div class="stat" id="anViews">1.24M</div><p class="small" id="anNote">Sample workspace — connect YouTube in Config for your real numbers.</p></div>
+<div class="card"><div class="label">Watch hours</div><div class="stat" id="anHours">86,400</div><p class="small">Long videos earn watch time fast.</p></div>
+<div class="card"><div class="label">Avg. view duration</div><div class="stat" id="anAvd">9:42</div><p class="small">On 15-minute episodes.</p></div>
+<div class="card"><div class="label">Subscribers</div><div class="stat" id="anSubs">48,210</div><p class="small" id="anSubsNote">Sample workspace figures.</p></div>
+</div>
+<div class="card" id="anChartCard" style="margin-top:16px"><h3>Views by week (sample workspace)</h3>
+<svg viewBox="0 0 720 240" role="img" aria-label="Bar chart of sample weekly views" style="height:240px">
+<g font-family="inherit" font-size="13" fill="currentColor">
+<rect x="40" y="150" width="70" height="60" rx="8" fill="#00a99d"/><rect x="140" y="120" width="70" height="90" rx="8" fill="#ffb703"/>
+<rect x="240" y="90" width="70" height="120" rx="8" fill="#ff6b5e"/><rect x="340" y="105" width="70" height="105" rx="8" fill="#6c5ce7"/>
+<rect x="440" y="60" width="70" height="150" rx="8" fill="#ef476f"/><rect x="540" y="35" width="70" height="175" rx="8" fill="#00a99d"/>
+<text x="55" y="232">W1</text><text x="155" y="232">W2</text><text x="255" y="232">W3</text><text x="355" y="232">W4</text><text x="455" y="232">W5</text><text x="555" y="232">W6</text></g></svg>
+<p class="small">Lesson from the sample data: 15–20 minute story episodes with a song recap hold attention best; chapters every ~5 minutes lift completion.</p></div>
+</section>
+
+<!-- MONETIZATION -->
+<section class="panel" id="panel-money">
+<h2>Monetization</h2><p class="sub">Proposed plans — credits cap rendering so costs stay predictable. Free models keep your margin; paid APIs are optional upgrades.</p>
+<div class="grid g4" id="plans"></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>YouTube monetisation checklist</h3><ul class="check">
+<li>☐ 1,000 subscribers</li><li>☐ 4,000 valid public watch hours in 12 months <i>or</i> 10M Shorts views in 90 days</li>
+<li>☐ AdSense account linked, 2-step verification on</li><li>☐ No reused-content strikes — original stories, voices and visuals</li>
+<li>☐ Made-for-kids set correctly on every kids video</li>
+<li>☐ Community Guidelines strikes: none active</li></ul>
+<p class="small">Long episodes help: one 20-minute video watched halfway earns ~10 watch-minutes per viewer.</p></div>
+<div class="card"><h3>Revenue estimator</h3>
+<label>Monthly views</label><input type="number" id="revViews" value="500000">
+<label>RPM (€ per 1,000 views)</label><input type="number" id="revRpm" value="4" step="0.5">
+<button class="btn primary" style="margin-top:14px" onclick="calcRevenue()">Estimate</button>
+<p id="revOut" class="small" style="margin-top:12px">Kids’ RPM is usually lower than general content — volume and watch time make up for it. Estimates only, not a promise.</p></div>
+</div></section>
+
+<!-- CONFIG -->
+<section class="panel" id="panel-config">
+<div class="card"><h2>Config / Settings</h2><p class="sub">Best free route first, paid upgrades optional. Keys are masked, stay in this browser session, and are never shown again in full. Export your workspace to keep settings.</p>
+<h3>Recommended free models</h3>
+<div style="overflow:hidden"><table><thead><tr><th>Job</th><th>Default (free)</th><th>Licence / note</th><th>Fallback</th></tr></thead><tbody>
+<tr><td><b>Video</b></td><td><b>Wan 2.2</b> — default</td><td>Apache 2.0, safest for commercial use</td><td>LTX-2.5</td></tr>
+<tr><td><b>Video + sound</b></td><td>LTX-2.5</td><td>Free under $10M revenue — check terms as you grow</td><td>Wan 2.2</td></tr>
+<tr><td><b>Video (caution)</b></td><td>Hunyuan</td><td>⚠️ EU availability/terms warning — verify before commercial use in the EU</td><td>Wan 2.2</td></tr>
+<tr><td><b>Images</b></td><td>FLUX / SDXL</td><td>Check each model licence for commercial output</td><td>SDXL Turbo</td></tr>
+<tr><td><b>Story</b></td><td>Muse / Gemini / Groq / Ollama</td><td>Ollama = fully local &amp; free; others need a key</td><td>Ollama</td></tr>
+<tr><td><b>Voice</b></td><td>Piper / Kokoro</td><td>Free local text-to-speech</td><td>Piper</td></tr>
+<tr><td><b>Music</b></td><td>MusicGen / Pixabay</td><td>Pixabay licence per track; save proof in Library</td><td>Pixabay</td></tr>
+<tr><td><b>Captions</b></td><td>Whisper</td><td>Free, local speech-to-text</td><td>Whisper tiny</td></tr>
+<tr><td><b>Editing</b></td><td>FFmpeg</td><td>Free assembly, loudness, captions, export</td><td>—</td></tr>
+</tbody></table></div></div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>Connections</h3>
+<label>Video model</label><select id="cfgVideo"><option>Wan 2.2 (Apache 2.0) — default</option><option>LTX-2.5 (free under $10M revenue)</option><option>Hunyuan (EU warning)</option></select>
+<label>GPU worker / local endpoint URL</label><input id="cfgGpu" placeholder="http://localhost:8188">
+<label>Story model API key (masked)</label><input type="password" id="cfgKey1" placeholder="••••••••••••" autocomplete="off">
+<label>Video API key (masked, optional)</label><input type="password" id="cfgKey2" placeholder="••••••••••••" autocomplete="off">
+<label>Pinterest API token (masked, optional)</label><input type="password" id="cfgKey3" placeholder="••••••••••••" autocomplete="off">
+<label>Fallback order</label><select><option>Wan 2.2 → LTX-2.5 → queue &amp; notify</option><option>LTX-2.5 → Wan 2.2 → queue &amp; notify</option><option>Paid API → free local → queue</option></select>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn teal edit-only" onclick="testConn()">Test connection</button>
+<button class="btn ghost" onclick="toast('Settings kept for this session. Export below to save a copy.')">Save settings</button></div>
+<p class="small" id="connOut">Not connected yet — renders will queue honestly until a GPU worker or API responds.</p></div>
+
+<div class="card"><h3>Downloadable app &amp; GitHub hosting</h3>
+<ul class="check">
+<li><b>Web:</b> host this single file on GitHub Pages — push <span class="kbd">index.html</span>, enable Pages, done.</li>
+<li><b>Desktop:</b> wrap the same file with Electron/Tauri for Mac &amp; Windows installers; keep the GPU worker local for free Wan 2.2 rendering.</li>
+<li><b>Mobile:</b> installable PWA shell around the hosted page.</li>
+<li><b>Repo hygiene:</b> never commit API keys; use environment variables / secrets.</li></ul>
+<h3 style="margin-top:18px">Workspace</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn sun" onclick="exportWs()">⬇ Export workspace JSON</button>
+<label class="btn ghost" style="margin:0;display:inline-flex;align-items:center">⬆ Import<input type="file" accept=".json" style="display:none" onchange="importWs(this)"></label></div>
+<p class="small">Saves in this tab only — export to keep your workspace between visits.</p>
+<h3 style="margin-top:18px">Help — how to use Aura</h3>
+<ol class="small" style="line-height:1.9"><li><b>Sign up</b> as a client (name, email, password, workspace, niche, plan, role) — or sign in, switch account, or press <b>Start fresh</b> for a clean workspace. Follow the first-run checklist on the Dashboard.</li><li>Pick a niche in <b>Niches &amp; Viral Ideas</b> and search.</li><li>Send an idea to <b>Create Story</b>, set length 5–60 min.</li><li>Lock <b>Characters</b>, approve the <b>Storyboard</b>.</li><li>Let the <b>Automatic Editor</b> assemble it; chat to adjust.</li><li>Preview, queue in <b>Render Queue</b>, then <b>Publish / Schedule</b>.</li><li>Track <b>Analytics</b> and work the <b>Monetization</b> checklist.</li></ol>
+</div></div>
+</section>
+
+<footer class="small" style="margin:28px 0">Aura Animation Studio · Animation · Long videos 5 min–1 hr · Automatic editor · Viral idea search · Monetization · Downloadable app · Host on GitHub</footer>
+</main></div>
+
+<div class="modal" id="modal"><div class="sheet"><h2 id="modalTitle">Preview</h2><div id="modalBody" class="small" style="font-size:15px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" onclick="closeModal()">Looks good</button><button class="btn ghost" onclick="closeModal()">Back to editing</button></div></div></div>
+<div class="modal" id="accountModal"><div class="sheet"><h2>Account</h2><div id="accountBody"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+<button class="btn primary" onclick="closeAccount();showAuth('signup');document.getElementById('authScreen').style.display='block'">Sign up another client</button>
+<button class="btn ghost" onclick="closeAccount();showAuth('signin');document.getElementById('authScreen').style.display='block'">Sign in</button>
+<button class="btn ghost" onclick="signOut()">Sign out</button>
+<button class="btn ghost" onclick="closeAccount()">Close</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var TABS=[["dashboard","🏠 Dashboard","Your production board for animated long videos."],["ideas","🔥 Niches & Viral Ideas","Pick a niche, then search viral formats."],["story","📖 Create Story","Story, chapters and hooks sized to your length."],["characters","🦊 Characters","Locked looks and voices for consistency."],["storyboard","🎬 Storyboard","Approve or regenerate scene by scene."],["editor","✂️ Automatic Editor","Timeline plus a chat editor."],["long","⏱ Long Video Builder","5–60 minute calculator, chapters and batch queue."],["render","🖥 Render Queue","Honest queue until GPU/API is connected."],["library","🗂 Library","Episodes, media and rights status."],["series","🔁 Series Automation","Winning formats on a weekly cadence."],["publish","🚀 Publish / Schedule","Preview before anything posts."],["analytics","📈 Analytics","Watch time and retention (sample workspace)."],["money","💰 Monetization","Plans, credits and the YouTube checklist."],["config","⚙️ Config / Settings","Best free models, keys, downloads and help."]];
+var PLANS={Free:{price:"€0",credits:50,maxMins:10,maxChars:3,note:"Try the flow · 720p · watermark-free previews"},Creator:{price:"€19.99/mo",credits:600,maxMins:30,maxChars:10,note:"For one channel · 1080p · series automation"},Studio:{price:"€49.99/mo",credits:2000,maxMins:60,maxChars:30,note:"Multiple series · 4K · priority queue"},Agency:{price:"€99.99/mo",credits:6000,maxMins:60,maxChars:100,note:"Client channels · team roles · highest caps"}};
+var used=38, niche="Kindness & courage", currentPlan="Creator", currentRole="Creator", checklist={}, showChecklist=false, freshArmed=false;
+var accounts=[{id:"sample",name:"Sample workspace",email:"",password:"",workspace:"Sample workspace",niche:"Kindness & courage",plan:"Creator",role:"Creator",isSample:true,state:null}];
+var currentAccount=accounts[0];
+var nav=document.getElementById('nav');
+TABS.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.id='nav-'+t[0];b.onclick=function(){go(t[0])};nav.appendChild(b)});
+function go(id){document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});document.getElementById('panel-'+id).classList.add('active');
+document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});document.getElementById('nav-'+id).classList.add('active');
+applyRole();var t=TABS.filter(function(x){return x[0]===id})[0];document.getElementById('pageTitle').textContent=t[1].replace(/^\S+\s/,'');document.getElementById('pageSub').textContent=t[2];window.scrollTo(0,0)}
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3400)}
+function preview(title,body){markCheck('preview');document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML='<div style="height:220px;border-radius:16px;overflow:hidden;margin-bottom:14px">'+art('#ffb703','#ff6b5e','▶')+'</div><p>'+body+'</p><p>Preview first, always — nothing renders or posts until you approve this.</p>';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function art(c1,c2,glyph){return '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="'+c1+'"/><circle cx="320" cy="48" r="34" fill="#fff3c4"/><path d="M0 170 Q100 110 200 160 T400 150 V220 H0Z" fill="'+c2+'"/><circle cx="120" cy="105" r="42" fill="#ffffff" opacity=".9"/><text x="120" y="122" font-size="44" text-anchor="middle">'+glyph+'</text><circle cx="245" cy="125" r="26" fill="#ffffff" opacity=".75"/></svg>'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+/* credits, role, caps, accounts */
+function planCap(){return PLANS[currentPlan]}
+function refreshCredits(){var p=planCap();var left=Math.max(0,p.credits-used);
+document.getElementById('statCredits').textContent=left;document.getElementById('creditBar').style.width=Math.min(100,left/p.credits*100)+'%';
+document.getElementById('creditText').textContent=used+' of '+p.credits+' credits used on '+currentPlan+' ('+p.price+') · episodes up to '+p.maxMins+' min · '+p.maxChars+' characters';
+document.getElementById('creditPill').textContent='◉ '+left+' / '+p.credits+' credits left'}
+function applyRole(){var v=currentRole==='Viewer';var note=document.getElementById('viewerNote');if(note)note.style.display=v?'block':'none';
+document.querySelectorAll('.edit-only').forEach(function(b){b.disabled=v})}
+function canEdit(){if(currentRole==='Viewer'){toast('Viewer role is read-only — switch to a Creator or Editor account.');return false}return true}
+function spend(amount,label){if(!canEdit())return false;var p=planCap();
+if(used+amount>p.credits){toast('Plan cap reached: '+label+' needs '+amount+' credits but only '+Math.max(0,p.credits-used)+' of '+p.credits+' are left on '+currentPlan+'. Upgrade in Monetization.');go('money');return false}
+used+=amount;refreshCredits();return true}
+var CHECKS=[["niche","Pick your niche and search viral ideas","ideas","Find ideas"],["story","Create your first story outline","story","Create story"],["character","Add and lock your first character","characters","Add character"],["storyboard","Approve a storyboard scene","storyboard","Storyboard"],["preview","Preview before rendering or posting","editor","Open editor"],["render","Queue your first render","render","Render queue"],["publish","Confirm rights and schedule a post","publish","Publish"]];
+function markCheck(id){if(!checklist[id]){checklist[id]=true;renderChecklist()}}
+function renderChecklist(){var card=document.getElementById('checklistCard');if(!card)return;
+if(!showChecklist){card.style.display='none';return}
+var done=CHECKS.filter(function(c){return checklist[c[0]]}).length;
+card.style.display='block';
+card.innerHTML='<h2>First-run checklist</h2><p class="sub">Welcome to '+esc(currentAccount.workspace)+' — '+done+' of '+CHECKS.length+' done. Your workspace starts clean: no sample projects attached.</p><div class="bar" style="margin:12px 0"><i style="width:'+Math.round(done/CHECKS.length*100)+'%"></i></div><ul class="check">'
++CHECKS.map(function(c){var d=!!checklist[c[0]];return '<li class="checkItem'+(d?' done':'')+'"><span style="display:flex;gap:12px;align-items:center"><span class="dot">'+(d?'✓':'')+'</span><span>'+c[1]+'</span></span><button class="btn '+(d?'ghost':'teal')+'" onclick="go(\''+c[2]+'\')">'+c[3]+'</button></li>'}).join('')
++'</ul>'+(done===CHECKS.length?'<p class="small" style="margin-top:12px"><b>All set 🎉</b> Your studio is ready — keep the series going from Series Automation.</p>':'')}
+function initials(name){return name.trim().split(/\s+/).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')||'A'}
+function snapshot(){return JSON.parse(JSON.stringify({BOARD:BOARD,CHARS:CHARS,SCENES:SCENES,JOBS:JOBS,LIB:LIB,used:used,niche:niche,checklist:checklist,showChecklist:showChecklist}))}
+function saveCurrent(){currentAccount.plan=currentPlan;currentAccount.role=currentRole;currentAccount.niche=niche;currentAccount.state=snapshot()}
+function freshState(){return {BOARD:{Ideas:[],Scripting:[],Storyboard:[],Rendering:[],Ready:[]},CHARS:[],SCENES:[],JOBS:[],LIB:[],used:0,niche:niche,checklist:{},showChecklist:true}}
+function restoreState(st){BOARD=st.BOARD;CHARS=st.CHARS;SCENES=st.SCENES;JOBS=st.JOBS;LIB=st.LIB;used=st.used;niche=st.niche;checklist=st.checklist||{};showChecklist=!!st.showChecklist}
+function resetExtras(){document.getElementById('outline').innerHTML='<p class="small">Generate an outline to see chapters, hooks and scene beats sized for your target length.</p>';
+document.getElementById('ideaGrid').innerHTML='';document.getElementById('scheduled').innerHTML='<p class="small">Nothing scheduled yet in this session.</p>';
+document.getElementById('batch').innerHTML='<p class="small">No batches yet. Add chapters and Aura renders them in order, retrying failed scenes only.</p>';
+document.getElementById('seriesList').innerHTML='<p class="small">Plan a series to see the next episodes with lessons and hooks.</p>';
+document.getElementById('storyNiche').value=niche;syncNicheChips()}
+function syncNicheChips(){document.querySelectorAll('#niches .chip').forEach(function(c){c.classList.toggle('on',c.textContent===niche)})}
+function applyAccountUI(){currentPlan=currentAccount.plan;currentRole=currentAccount.role;
+document.getElementById('acctAvatar').textContent=initials(currentAccount.name);
+document.getElementById('acctName').textContent=currentAccount.workspace;
+document.getElementById('acctMeta').textContent=currentAccount.name+' · '+currentPlan+' plan · '+currentRole+' role';
+document.getElementById('sideWorkspace').textContent=currentAccount.workspace;
+document.getElementById('sideAccount').textContent=currentAccount.isSample?'Explore with sample projects, then sign up to start fresh with your own.':(currentAccount.name+(currentAccount.email?' · '+currentAccount.email:'')+' · '+currentPlan+' plan · '+currentRole+' role · Niche: '+niche);
+document.getElementById('statProdNote').textContent=currentAccount.isSample?'Sample workspace projects across every stage.':'Your projects across every stage.';
+var sample=currentAccount.isSample;
+document.getElementById('anViewsLabel').textContent=sample?'Views (sample)':'Views';
+document.getElementById('anViews').textContent=sample?'1.24M':'0';
+document.getElementById('anHours').textContent=sample?'86,400':'0';
+document.getElementById('anAvd').textContent=sample?'9:42':'—';
+document.getElementById('anSubs').textContent=sample?'48,210':'0';
+document.getElementById('anNote').textContent=sample?'Sample workspace — connect YouTube in Config for your real numbers.':'Connect YouTube in Config to see your real numbers.';
+document.getElementById('anSubsNote').textContent=sample?'Sample workspace figures.':'Your channel, once connected.';
+document.getElementById('anChartCard').style.display=sample?'block':'none';
+document.getElementById('nextMove').innerHTML=sample
+?'<h3>Today’s best next move</h3><p class="small">“The Brave Little Lighthouse” is storyboard-ready. Approve its scenes, preview the automatic edit, then queue the 12-minute render.</p><button class="btn teal" onclick="go(\'storyboard\')">Open storyboard</button>'
+:'<h3>Today’s best next move</h3><p class="small">Start with your niche — search viral ideas for “'+esc(niche)+'”, then turn the best one into a story.</p><button class="btn teal edit-only" onclick="go(\'ideas\')">Find viral ideas</button>';
+renderBoard();renderChars();renderScenes();renderJobs();renderLib();renderChecklist();refreshCredits();calcLong();applyRole()}
+function switchTo(acct){saveCurrent();currentAccount=acct;
+if(acct.state)restoreState(JSON.parse(JSON.stringify(acct.state)));
+else if(acct.isSample){/* first entry: sample data already loaded */}
+else restoreState(freshState());
+resetExtras();applyAccountUI();document.getElementById('authScreen').style.display='none';closeAccount();go('dashboard')}
+function showAuth(which){document.getElementById('signupForm').style.display=which==='signup'?'block':'none';
+document.getElementById('signinForm').style.display=which==='signin'?'block':'none';
+document.getElementById('tabSignup').classList.toggle('on',which==='signup');
+document.getElementById('tabSignin').classList.toggle('on',which==='signin')}
+function togglePw(id,btn){var i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'Show':'Hide'}
+function radioVal(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:''}
+function doSignup(e){e.preventDefault();var err=document.getElementById('suError');
+var name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim(),
+pw=document.getElementById('suPassword').value,ws=document.getElementById('suWorkspace').value.trim();
+if(name.length<2){err.textContent='Please enter your full name.';return false}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please enter a valid email address.';return false}
+if(pw.length<8){err.textContent='Password must be at least 8 characters.';return false}
+if(ws.length<2){err.textContent='Please name your workspace / studio.';return false}
+if(accounts.some(function(a){return a.email&&a.email.toLowerCase()===email.toLowerCase()})){err.textContent='An account with that email already exists in this tab — sign in instead.';showAuth('signin');document.getElementById('siEmail').value=email;return false}
+if(!document.getElementById('suTerms').checked){err.textContent='Please agree to the Terms of Service and Privacy Policy to continue.';return false}
+err.textContent='';niche=document.getElementById('suNiche').value;
+var acct={id:'acct'+Date.now(),name:name,email:email,password:pw,workspace:ws,niche:niche,plan:radioVal('suPlan')||'Free',role:radioVal('suRole')||'Creator',isSample:false,state:null};
+accounts.push(acct);switchTo(acct);
+toast('Welcome, '+name.split(' ')[0]+' 🎉 '+ws+' is ready — fresh workspace, '+acct.plan+' plan, '+acct.role+' role.');
+return false}
+function doSignin(e){e.preventDefault();var err=document.getElementById('siError');
+var email=document.getElementById('siEmail').value.trim(),pw=document.getElementById('siPassword').value;
+var acct=accounts.filter(function(a){return a.email&&a.email.toLowerCase()===email.toLowerCase()})[0];
+if(!acct){err.textContent='No account with that email in this tab yet — sign up first, or explore the sample workspace.';return false}
+if(acct.password!==pw){err.textContent='That password does not match this account. Try again.';return false}
+err.textContent='';switchTo(acct);toast('Welcome back, '+acct.name.split(' ')[0]+' — '+acct.workspace+' ('+acct.plan+' · '+acct.role+')');return false}
+function enterSample(){switchTo(accounts[0]);toast('Sample workspace — sign up any time to start fresh with your own studio')}
+function signOut(){saveCurrent();closeAccount();showAuth(currentAccount.email?'signin':'signup');
+if(currentAccount.email)document.getElementById('siEmail').value=currentAccount.email;
+document.getElementById('authScreen').style.display='block';toast('Signed out — your workspace is kept in this tab until you export it')}
+function switchWithPassword(id){var acct=accounts.filter(function(x){return x.id===id})[0];if(!acct)return;
+var input=document.getElementById('pw-'+id);
+if(!acct.password||!input||input.value!==acct.password){toast('Enter that account\'s password to switch into '+acct.workspace+'.');if(input)input.focus();return}
+switchTo(acct);toast('Switched to '+acct.workspace+' ('+acct.plan+' · '+acct.role+')')}
+function openAccount(fresh){freshArmed=false;
+var rows=accounts.map(function(a){var cur=a===currentAccount;
+var action=cur?'<span class="pill">Current</span>'
+:(a.isSample?'<button class="btn teal" onclick="enterSample()">Switch</button>'
+:'<span style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="pw-'+a.id+'" placeholder="Account password" aria-label="Password for '+esc(a.workspace)+'" style="width:170px"><button class="btn teal" onclick="switchWithPassword(\''+a.id+'\')">Switch</button></span>');
+return '<div class="acctRow"><span style="display:flex;gap:12px;align-items:center"><span class="avatar">'+initials(a.name)+'</span><span><b>'+esc(a.workspace)+'</b><br><span class="small">'+esc(a.name)+' · '+a.plan+' plan · '+a.role+' role'+(cur?' · current':'')+'</span></span></span>'+action+'</div>'}).join('');
+document.getElementById('accountBody').innerHTML='<p class="small">Signed in as <b>'+esc(currentAccount.name)+'</b> · '+esc(currentAccount.workspace)+' · '+currentPlan+' plan ('+planCap().credits.toLocaleString()+' credits/mo cap) · '+currentRole+' role. Accounts are kept in this tab only — export from Config to keep a copy.</p>'
++'<h3 style="margin-top:16px">Switch account</h3>'+rows
++'<h3 style="margin-top:18px">Start fresh</h3><p class="small">Clear this workspace back to a clean start — no sample projects, credits reset, first-run checklist back on. '+(currentAccount.isSample?'The sample workspace stays available to switch back to.':'This clears '+esc(currentAccount.workspace)+' in this tab.')+'</p>'
++'<button class="btn sun" id="freshBtn" onclick="startFresh()">Start fresh</button>';
+document.getElementById('accountModal').classList.add('open');
+if(fresh){var b=document.getElementById('freshBtn');if(b)b.focus()}}
+function closeAccount(){document.getElementById('accountModal').classList.remove('open')}
+function startFresh(){var b=document.getElementById('freshBtn');
+if(!freshArmed){freshArmed=true;if(b)b.textContent='Tap again to clear and start fresh';return}
+freshArmed=false;
+if(currentAccount.isSample){closeAccount();showAuth('signup');document.getElementById('authScreen').style.display='block';toast('Create your client account to start fresh — your new workspace has no sample projects attached.');return}
+restoreState(freshState());saveCurrent();resetExtras();applyAccountUI();closeAccount();go('dashboard');
+toast('Fresh start ✓ '+currentAccount.workspace+' cleared, credits reset, checklist back on')}
+/* board */
+var BOARD={"Ideas":[["Counting with Coco — 10 min","Numbers & songs"],["The Sleepy Train — 20 min","Bedtime calm"]],"Scripting":[["Sharing Is Caring Cake — 8 min","Kindness"]],"Storyboard":[["The Brave Little Lighthouse — 12 min","Courage"],["Milo Fixes the Rainbow — 15 min","Colours"]],"Rendering":[["ABC Animal Parade — 30 min","Queued · GPU not connected"]],"Ready":[["Wash Your Hands Song — 5 min","Ready to schedule"],["Goodnight, Little Fox — 10 min","Ready to schedule"]]};
+function renderBoard(){document.getElementById('board').innerHTML=Object.keys(BOARD).map(function(k){return '<div class="col"><h3>'+k+'</h3>'+(BOARD[k].length?BOARD[k].map(function(j){return '<div class="job"><b>'+j[0]+'</b><span class="small">'+j[1]+'</span></div>'}).join(''):'<p class="small">Nothing here yet.</p>')+'</div>'}).join('');
+var all=[];Object.keys(BOARD).forEach(function(k){all=all.concat(BOARD[k])});
+document.getElementById('statProd').textContent=all.length;
+document.getElementById('statMins').textContent=all.reduce(function(t,j){var m=j[0].match(/(\d+)\s*min/);return t+(m?+m[1]:0)},0)}
+/* niches + ideas */
+var NICHES=["Kindness & courage","Numbers & counting","ABC & phonics","Bedtime calm","Animals & nature","Healthy habits","Colours & shapes","Songs & nursery rhymes","Space & science","Feelings & friendship"];
+document.getElementById('niches').innerHTML=NICHES.map(function(n){return '<button class="chip'+(n===niche?' on':'')+'" onclick="pickNiche(this,\''+n+'\')">'+n+'</button>'}).join('');
+function pickNiche(el,n){niche=n;currentAccount.niche=n;document.querySelectorAll('#niches .chip').forEach(function(c){c.classList.remove('on')});el.classList.add('on');document.getElementById('storyNiche').value=n}
+var HOOKS=["The Day {x} Almost Gave Up","{x} and the Missing {y}","Can {x} Fix It Before Bedtime?","{x} Learns to Share the {y}","The Great {y} Parade","{x} Says Sorry — and Means It"];
+var HEROES=["Pip the Fox","Lulu the Lighthouse","Coco the Counting Cat","Milo the Mouse","Nina the Night Train","Bibo the Baby Elephant"];
+var PROPS=["Rainbow","Moon Cake","Singing Kite","Lost Star","Magic Backpack","Giggle Bell"];
+function searchIdeas(free){if(!free&&!spend(1,'Viral idea search'))return;markCheck('niche');var len=document.getElementById('ideaLen').value,age=document.getElementById('ideaFmt').value;
+var seed=niche.length+len.length;var html='';
+for(var i=0;i<6;i++){var title=HOOKS[(seed+i)%HOOKS.length].replace('{x}',HEROES[(seed+i*2)%HEROES.length]).replace('{y}',PROPS[(seed+i*3)%PROPS.length]);
+var score=78+((seed*7+i*13)%22);
+html+='<div class="card"><span class="pill">Viral score '+score+'</span><h3 style="margin-top:10px">'+title+'</h3><p class="small">'+niche+' · '+document.getElementById('age').value+' · '+len+' · '+age.trim()+'</p><p class="small">Hook in first 15 seconds, song recap at the end, chapter cards every ~5 minutes. Original story — inspired by format, never copied.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn teal edit-only" onclick="useIdea(\''+title.replace(/'/g,"")+'\')">Create story</button><button class="btn ghost" onclick="preview(\'Idea preview\',\''+title.replace(/'/g,"")+' — '+len+', chapters, captions and a recap song.\')">Preview</button></div></div>'}
+document.getElementById('ideaGrid').innerHTML=html;toast('Ideas for “'+niche+'” ready')}
+function useIdea(t){document.getElementById('storyTitle').value=t;go('story');toast('Sent to Create Story')}
+function pinterestIdeas(){window.open('https://www.pinterest.com/search/pins/?q='+encodeURIComponent(niche+' kids animation inspiration'),'_blank');toast('Pinterest opened — confirm rights before reusing anything')}
+/* story */
+function genStory(){var mins=Math.max(5,Math.min(60,+document.getElementById('storyMins').value||12));
+if(mins>planCap().maxMins){toast(currentPlan+' plan cap: episodes up to '+planCap().maxMins+' minutes. Upgrade in Monetization for longer episodes.');document.getElementById('storyMins').value=planCap().maxMins;go('money');return}
+if(!spend(5,'Story outline'))return;markCheck('story');
+var chapters=Math.max(1,Math.round(mins/5));var beats=["Hook: a small problem appears in the first 15 seconds","Meet the friends and the big feeling","First try — it almost works","Song break: sing the lesson together","Second try with help from friends","The kind choice that fixes it","Celebration + recap song","Gentle goodbye and next-episode tease"];
+var html='<p><b>'+esc(document.getElementById('storyTitle').value)+'</b> · '+mins+' min · '+chapters+' chapter(s)</p><p class="small">Moral: '+esc(document.getElementById('storyMoral').value)+'</p><ol class="small" style="line-height:1.9">'+beats.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ol><p class="small">≈'+(mins*130)+' narration words · ≈'+Math.round(mins*60/8)+' scenes at 8s each.</p><button class="btn teal edit-only" onclick="go(\'storyboard\')">Build storyboard</button>';
+document.getElementById('outline').innerHTML=html;toast('Story outline ready')}
+/* characters */
+var CHARS=[["Lulu","🦊","#ffb703","#ff6b5e","Small lighthouse keeper fox, coral scarf, teal boots","Warm young narrator (Kokoro)"],["Pip","🐭","#00a99d","#6c5ce7","Tiny mouse inventor, round glasses, yellow overalls","Cheerful child voice (Piper)"],["Nina","🚂","#6c5ce7","#ef476f","Friendly night train, star lamp, navy paint","Calm bedtime voice (Kokoro)"]];
+function renderChars(){document.getElementById('charGrid').innerHTML=(CHARS.length?'':'<div class="card"><h3>No characters yet</h3><p class="small">Add your first character and lock their look, outfit, colours and voice.</p></div>')+CHARS.map(function(c,i){return '<div class="card scene"><div class="art">'+art(c[2],c[3],c[1])+'</div><div class="body"><h3>'+c[0]+'</h3><p class="small">'+c[4]+'</p><p class="small">Voice: '+c[5]+'</p><div class="toggle"><span><b>Reference lock</b></span><button class="btn ghost" onclick="flip(this)">On</button></div><button class="btn ghost edit-only" onclick="toast(\'New reference sheet queued for '+c[0]+' (FLUX/SDXL).\')">Regenerate reference</button></div></div>'}).join('');applyRole()}
+function addCharacter(){if(CHARS.length>=planCap().maxChars){toast(currentPlan+' plan cap: '+planCap().maxChars+' characters. Upgrade in Monetization for more.');go('money');return}
+if(!spend(1,'New character'))return;markCheck('character');var names=["Toto the Turtle","Bella the Bee","Rocco the Robot","Suki the Squirrel"];var n=names[CHARS.length%names.length];
+CHARS.push([n.split(' ')[0],"⭐","#ef476f","#ffb703",n+" — edit look, outfit and colours here","Piper voice"]);renderChars();toast(n+' added')}
+function flip(b){b.textContent=b.textContent.trim()==='On'?'Off':'On'}
+/* storyboard */
+var SCENES=[["1 · Stormy night","Lulu sees the light flicker as turtles hatch.","#6c5ce7","#171a3d","🗼"],["2 · Asking for help","Pip brings glow-worm lanterns.","#00a99d","#ffb703","🐭"],["3 · Song break","Friends sing “Shine Together”.","#ffb703","#ef476f","🎵"],["4 · The big wave","Nina’s star lamp guides the boats.","#ef476f","#6c5ce7","🚂"],["5 · Light returns","Lulu chooses courage; the beam sweeps the bay.","#ff6b5e","#00a99d","✨"],["6 · Recap & goodbye","Recap song, gentle credits, next-episode tease.","#00a99d","#6c5ce7","🌙"]];
+function renderScenes(){document.getElementById('sceneGrid').innerHTML=(SCENES.length?'':'<div class="card"><h3>No storyboard yet</h3><p class="small">Create a story first, then build its storyboard scene by scene.</p><button class="btn teal edit-only" onclick="go(\'story\')">Create story</button></div>')+SCENES.map(function(s,i){return '<div class="card scene"><div class="art">'+art(s[2],s[3],s[4])+'</div><div class="body"><h3>'+s[0]+'</h3><p class="small">'+s[1]+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost edit-only" onclick="regenScene('+i+')">Regenerate</button><button class="btn teal edit-only" onclick="approveScene('+i+')">Approve</button></div></div></div>'}).join('')}
+function approveScene(i){if(!canEdit())return;markCheck('storyboard');toast('Scene '+(i+1)+' approved ✓')}
+function regenScene(i){if(!spend(2,'Scene regeneration'))return;toast('Scene '+(i+1)+' queued for regeneration (2 credits) — preview before it replaces the approved scene')}
+/* editor */
+var TRACKS=[["Video",["Scene 1–2","Scene 3 song","Scene 4–5","Recap"],"#ff6b5e"],["Voice",["Narration","Dialogue","Narration","Goodbye"],"#6c5ce7"],["Music",["Gentle piano","Song","Warm strings","Lullaby"],"#00a99d"],["Captions",["Whisper SRT","Big friendly","Whisper SRT","End card"],"#ffb703"],["SFX",["Waves","Lanterns","Cheers","Night crickets"],"#ef476f"]];
+document.getElementById('timeline').innerHTML=TRACKS.map(function(t){return '<div class="track"><b>'+t[0]+'</b><div class="clips">'+t[1].map(function(c){return '<span class="clip" style="background:'+t[2]+'">'+c+'</span>'}).join('')+'</div></div>'}).join('');
+function movePlayhead(v){var m=Math.floor(v/60),s=v%60;document.getElementById('playLabel').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function editorAction(m){var c=document.getElementById('chat');c.innerHTML+='<div class="msg ai">'+m+'</div>';c.scrollTop=c.scrollHeight}
+function quickEdit(t){document.getElementById('chatInput').value=t;sendChat()}
+function sendChat(){var inp=document.getElementById('chatInput');var t=inp.value.trim();if(!t)return;inp.value='';
+var c=document.getElementById('chat');c.innerHTML+='<div class="msg me">'+esc(t)+'</div>';
+var low=t.toLowerCase(),reply='Done — applied to the timeline. Preview the edit before rendering.';
+if(low.indexOf('music')>-1)reply='Music ducked −6 dB under narration with FFmpeg sidechain compression. Preview to check.';
+else if(low.indexOf('caption')>-1)reply='Big friendly captions added from Whisper timing, plus an SRT sidecar for YouTube.';
+else if(low.indexOf('trim')>-1||low.indexOf('pause')>-1)reply='Pauses tightened and scene 3 trimmed by 4 seconds. Total is now 11:56.';
+else if(low.indexOf('subscribe')>-1||low.indexOf('end')>-1)reply='Gentle end reminder added (kept made-for-kids safe: no pressure language).';
+setTimeout(function(){editorAction(reply)},250);c.scrollTop=c.scrollHeight}
+/* long builder */
+function calcLong(){var mins=+document.getElementById('longMins').value;var secs=+document.getElementById('sceneSecs').value;
+var scenes=Math.round(mins*60/secs);var chapters=Math.max(1,Math.round(mins/5));var q=document.getElementById('quality').value;
+var per=q==='4K'?4:(q==='1080p'?2:1);var credits=scenes*per;
+window.lastLongCredits=credits;document.getElementById('longLabel').textContent=mins+' minutes'+(mins>planCap().maxMins?' — over your '+currentPlan+' cap of '+planCap().maxMins+' min':'');
+document.getElementById('longCalc').innerHTML='<div class="grid g2"><div class="job"><b>'+scenes+' scenes</b><span class="small">at '+secs+'s each</span></div><div class="job"><b>'+chapters+' chapters</b><span class="small">a chapter card every ~5 min</span></div><div class="job"><b>'+credits+' credits</b><span class="small">'+q+' · '+per+' credit(s)/scene</span></div><div class="job"><b>≈'+(mins*130)+' words</b><span class="small">narration at a gentle kids pace</span></div></div>';
+var names=["Opening hook","Meet the friends","The problem grows","Song & try again","The kind choice","Celebration","Recap song","Bonus game","Bedtime wind-down","Finale","Encore song","Goodbye & tease"];
+document.getElementById('chapters').innerHTML=Array.from({length:chapters},function(_,i){var start=i*5;return '<div class="job"><b>Chapter '+(i+1)+' · '+start+':00 — '+names[i%names.length]+'</b><span class="small">Renders as one batch; failed scenes retry alone.</span></div>'}).join('')}
+function batchQueue(){var mins=+document.getElementById('longMins').value;var chapters=Math.max(1,Math.round(mins/5));
+if(mins>planCap().maxMins){toast(currentPlan+' plan cap: episodes up to '+planCap().maxMins+' minutes. Upgrade in Monetization for up to 60 minutes.');go('money');return}
+if(!spend(window.lastLongCredits||0,mins+'-minute episode'))return;
+document.getElementById('batch').innerHTML=Array.from({length:chapters},function(_,i){return '<div class="job"><b>Batch '+(i+1)+' of '+chapters+'</b><span class="small">Queued — waiting for GPU/API connection</span><div class="bar"><i style="width:0%"></i></div></div>'}).join('');
+queueRender(mins+'-minute episode ('+chapters+' chapter batches)',true,0);toast(chapters+' chapter batches queued')}
+/* render queue */
+var JOBS=[["ABC Animal Parade — 30 min","Wan 2.2 · 1080p"],["The Brave Little Lighthouse — 12 min","Wan 2.2 · 1080p"],["Goodnight, Little Fox — captions pass","Whisper + FFmpeg"]];
+function renderJobs(){document.getElementById('renderList').innerHTML=JOBS.map(function(j,i){return '<div class="job"><b>'+j[0]+'</b><span class="small">'+j[1]+' · Queued — connect GPU/API in Config to start</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" onclick="preview(\'Render preview\',\''+j[0].replace(/'/g,"")+' — settings, captions and loudness checked before rendering.\')">Preview</button><button class="btn ghost edit-only" onclick="removeJob('+i+')">Remove</button></div></div>'}).join('')||'<p class="small">Queue is empty.</p>';
+document.getElementById('statQueue').textContent=JOBS.length;applyRole()}
+function queueRender(name,silent,cost){if(cost===undefined)cost=10;if(cost>0&&!spend(cost,'Render queue'))return false;if(cost===0&&!canEdit())return false;
+markCheck('render');JOBS.push([name,"Wan 2.2 · 1080p"]);renderJobs();if(!silent){toast('Queued: '+name+' — starts when GPU/API is connected')} }
+function removeJob(i){if(!canEdit())return;JOBS.splice(i,1);renderJobs()}
+function startQueue(){var gpu=document.getElementById('cfgGpu').value.trim();var key=document.getElementById('cfgKey2').value.trim();
+if(!gpu&&!key){toast('No GPU endpoint or video API key yet — jobs stay queued. Add one in Config.');go('config');return}
+toast('Connection details found — worker handshake happens from your GPU/API setup; queue will start there.')}
+/* library */
+var LIB=[["The Brave Little Lighthouse","Episode · 12 min · Ready","#ffb703","#ff6b5e","🗼","Owned"],["Gentle Piano Loop","Music · Pixabay licence saved","#00a99d","#6c5ce7","🎹","Licensed"],["Rainbow Classroom Pin","Pinterest inspiration","#ef476f","#ffb703","📌","Rights unconfirmed"],["ABC Animal Parade","Episode · 30 min · Rendering queue","#6c5ce7","#00a99d","🦁","Owned"],["Ocean Waves SFX","Sound · free library","#00a99d","#ffb703","🌊","Licensed"],["Castle Moodboard Pin","Pinterest inspiration","#ff6b5e","#6c5ce7","🏰","Rights unconfirmed"]];
+function renderLib(){document.getElementById('libGrid').innerHTML=(LIB.length?'':'<div class="card"><h3>Library is empty</h3><p class="small">Rendered episodes, licensed music and confirmed media will live here.</p></div>')+LIB.map(function(l,i){var blocked=l[5]==='Rights unconfirmed';
+return '<div class="card scene"><div class="art">'+art(l[2],l[3],l[4])+'</div><div class="body"><h3>'+l[0]+'</h3><p class="small">'+l[1]+'</p><span class="pill">'+(blocked?'⚠️ ':'✅ ')+l[5]+'</span>'+(blocked?'<div style="margin-top:10px"><button class="btn sun edit-only" onclick="confirmRights('+i+')">I own / licensed this</button><p class="small">Blocked from render &amp; publish until confirmed.</p></div>':'')+'</div></div>'}).join('')}
+function confirmRights(i){if(!canEdit())return;LIB[i][5]='Licensed';renderLib();toast('Rights confirmed and saved to Library ✓')}
+/* series */
+function planSeries(){if(!spend(3,'Series planning'))return;var name=document.getElementById('seriesName').value||'Series';var lessons=["Sharing the last berry","Saying sorry first","Trying again after a wobble","Helping a new friend feel welcome"];
+document.getElementById('seriesList').innerHTML=lessons.map(function(l,i){return '<div class="job"><b>'+esc(name)+' · Ep '+(i+1)+'</b><span class="small">'+l+' · '+document.getElementById('seriesLen').value+' · hook + recap song</span></div>'}).join('');
+toast('Next 4 episodes planned ('+document.getElementById('seriesCadence').value+'/week)')}
+/* publish */
+function publishPreview(){preview('Post preview — '+document.getElementById('pubChannel').value,'<b>'+esc(document.getElementById('pubTitle').value)+'</b><br>Made for kids: '+document.getElementById('kidsToggle').textContent+' · Captions on · Thumbnail: Lulu + big title text')}
+function schedulePost(){var ch=document.getElementById('pubChannel').value;var fb=document.getElementById('fbUrl').value.trim();
+if(ch==='Facebook Page'&&!/^https:\/\/(www\.)?facebook\.com\/.+/.test(fb)){toast('Facebook needs the full Page URL (https://www.facebook.com/YourPage) — not a handle.');return}
+if(document.getElementById('rightsToggle').textContent.trim()!=='On'){toast('Confirm media/Pinterest rights first — unconfirmed media cannot be scheduled.');return}
+var when=document.getElementById('pubWhen').value||'next available slot';
+document.getElementById('scheduled').innerHTML='<div class="job"><b>'+esc(document.getElementById('pubTitle').value)+'</b><span class="small">'+ch+' · '+esc(when)+' · preview approved</span></div>';
+markCheck('publish');toast('Scheduled on '+ch+' ✓ (connect the channel in Config to post for real)')}
+/* money */
+document.getElementById('plans').innerHTML=Object.keys(PLANS).map(function(k){var p=PLANS[k];
+return '<div class="card plan'+(k==='Creator'?' pop':'')+'"><div class="label">'+k+(k==='Creator'?' · popular':'')+'</div><div class="price">'+p.price+'</div><p class="small">'+p.credits.toLocaleString()+' credits/mo cap · episodes up to '+p.maxMins+' min · '+p.maxChars+' characters</p><p class="small">'+p.note+'</p><button class="btn '+(k==='Creator'?'primary':'ghost')+'" onclick="pickPlan(\''+k+'\')">Choose '+k+'</button></div>'}).join('');
+function pickPlan(k){if(!canEdit())return;currentPlan=k;currentAccount.plan=k;refreshCredits();calcLong();applyAccountUI();toast(k+' plan active for '+currentAccount.workspace+' — connect Stripe/billing in Config to charge for real')}
+function calcRevenue(){var v=+document.getElementById('revViews').value||0,r=+document.getElementById('revRpm').value||0;
+document.getElementById('revOut').innerHTML='Estimated ad revenue: <b>€'+Math.round(v/1000*r).toLocaleString()+'/month</b> at '+v.toLocaleString()+' views and €'+r+' RPM. Estimate only — kids’ RPM varies by country and season.'}
+/* config */
+function testConn(){var gpu=document.getElementById('cfgGpu').value.trim();
+document.getElementById('connOut').textContent=gpu?('Endpoint saved: '+gpu+' — start your local Wan 2.2 / LTX-2.5 worker there, then start the Render Queue. Aura does not fake a successful render.'):'No GPU endpoint entered and no video API key — renders stay queued. Add an endpoint (e.g. your local ComfyUI/Wan worker) or a key.';
+toast(gpu?'Endpoint saved':'Still not connected — queue stays honest')}
+function exportWs(){var data={app:'Aura Animation Studio',account:{name:currentAccount.name,email:currentAccount.email,workspace:currentAccount.workspace},plan:currentPlan,role:currentRole,niche:niche,creditsUsed:used,checklist:checklist,characters:CHARS.map(function(c){return c[0]}),jobs:JOBS,exported:new Date().toISOString()};
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='aura-workspace.json';a.click();toast('Workspace exported')}
+function importWs(input){var f=input.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);if(d.plan&&PLANS[d.plan]){currentPlan=d.plan;currentAccount.plan=d.plan}if(d.role){currentRole=d.role;currentAccount.role=d.role}if(d.niche){niche=d.niche;syncNicheChips()}applyAccountUI();toast('Workspace imported ✓')}catch(e){toast('That file is not a valid Aura workspace JSON')}})}
+/* init */
+applyAccountUI();go('dashboard');searchIdeas(true);movePlayhead(90);showAuth('signup');
+</script></body></html>
