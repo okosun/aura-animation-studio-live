@@ -70,6 +70,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 .checkItem .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);font-weight:900;flex:none}
 .checkItem.done{opacity:.72}.checkItem.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}
 .acctRow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel2)}
+.rowBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.srcCard{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--panel2)}.srcCard.on{border-color:var(--teal)}
+.toggleBtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800}.toggleBtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.modeBtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:12px;text-align:left;line-height:1.45}.modeBtn.on{outline:3px solid var(--coral);background:var(--panel)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.step{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:13px;font-weight:750}.step.done{background:var(--teal);color:#fff;border-color:var(--teal)}.step.now{outline:3px solid var(--sun)}
+.sampleTag{background:var(--sun);color:#3a2a00}.queryBox{word-break:break-word;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.danger{color:var(--bad)} .savedItem{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:var(--panel2);line-height:1.5}
 @media(max-width:880px){.authWrap{grid-template-columns:1fr}.auth{padding:16px 12px}}
 @media(max-width:560px){.planChoices,.roleChoices{grid-template-columns:1fr}.authCard{padding:18px}}
 @media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:1fr 1fr}.g3,.g4{grid-template-columns:1fr 1fr}}
@@ -83,7 +89,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <h1>Your studio for long animated stories.</h1>
 <p class="sub" style="font-size:17px">Create a client account, pick your niche and plan, and start fresh with your own workspace — viral idea search, 5-minute to 1-hour episodes, an automatic editor, and publishing with a preview before anything posts.</p>
 <div class="feat">
-<div><b>🔥 Niche → viral ideas</b><br><span class="small">Search proven formats for your audience, including Pinterest inspiration with a rights check.</span></div>
+<div><b>🔥 Niche → viral ideas</b><br><span class="small">Search real YouTube and Pinterest results for your niche or keyword, then save an idea and make it your own — Pinterest finds need a rights check.</span></div>
+<div><b>✨ Your own custom studio</b><br><span class="small">Create your own niche, characters, stories, art style and series, save and reuse them — or let AI automation draft the outline, chapters, scenes and dialogue for your approval.</span></div>
 <div><b>🎬 Long videos, automatic editor</b><br><span class="small">Chapters, locked characters, storyboard, voice, music and captions assembled for you.</span></div>
 <div><b>💰 Plans with clear caps</b><br><span class="small">Free 50 credits · Creator 600 · Studio 2,000 · Agency 6,000. Credits, episode length and character caps are enforced in the app.</span></div>
 </div>
@@ -103,8 +110,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <label for="suPassword">Password</label>
 <div style="display:flex;gap:8px"><input id="suPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn ghost" type="button" onclick="togglePw('suPassword',this)">Show</button></div>
 <label for="suWorkspace">Workspace / studio name</label><input id="suWorkspace" placeholder="e.g. Rainbow Tales Studio">
-<label for="suNiche">Niche</label><select id="suNiche">
-<option>Kindness &amp; courage</option><option>Numbers &amp; counting</option><option>ABC &amp; phonics</option><option>Bedtime calm</option><option>Animals &amp; nature</option><option>Healthy habits</option><option>Colours &amp; shapes</option><option>Songs &amp; nursery rhymes</option><option>Space &amp; science</option><option>Feelings &amp; friendship</option></select>
+<label for="suNiche">Niche</label><select id="suNiche" onchange="document.getElementById('suCustomWrap').style.display=this.value==='__custom'?'block':'none'">
+<option>Kindness &amp; courage</option><option>Numbers &amp; counting</option><option>ABC &amp; phonics</option><option>Bedtime calm</option><option>Animals &amp; nature</option><option>Healthy habits</option><option>Colours &amp; shapes</option><option>Songs &amp; nursery rhymes</option><option>Space &amp; science</option><option>Feelings &amp; friendship</option><option value="__custom">✨ My own custom niche…</option></select>
+<div id="suCustomWrap" style="display:none"><label for="suCustomNiche">Your custom niche</label><input id="suCustomNiche" placeholder="e.g. Yoruba folktales for diaspora kids"></div>
 <label>Plan</label>
 <div class="planChoices">
 <label class="planChoice"><input type="radio" name="suPlan" value="Free"><b>Free — €0</b><br><span class="small">50 credits/mo · episodes up to 10 min · 3 characters</span></label>
@@ -173,25 +181,101 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <div class="board" id="board"></div></div>
 <div class="grid g2" style="margin-top:16px">
 <div class="card" id="nextMove"></div>
-<div class="card"><h3>How Aura works</h3><ol class="small" style="line-height:1.8"><li>Pick a niche → search viral formats</li><li>Generate story, characters &amp; storyboard</li><li>Automatic editor assembles voice, music, captions</li><li>Preview → render → schedule &amp; monetise</li></ol></div>
+<div class="card"><h3>How Aura works</h3><ol class="small" style="line-height:1.8"><li>Pick or create your own niche → search real YouTube &amp; Pinterest results</li><li>Create your own story and characters, or run AI story automation</li><li>Approve outline, scenes &amp; storyboard</li><li>Automatic editor assembles voice, music, captions</li><li>Preview → render → schedule &amp; monetise</li></ol></div>
 </div></section>
 
 <!-- IDEAS -->
 <section class="panel" id="panel-ideas">
-<div class="card"><h2>Niches &amp; viral ideas</h2><p class="sub">Pick a niche first — Aura then searches proven formats for that audience and turns them into original episode ideas. Always make the story your own; never copy another creator’s script, characters or footage.</p>
+<div class="card"><h2>Niches &amp; viral ideas</h2><p class="sub">Pick a built-in niche or create your own, add a keyword, then search <b>real YouTube and Pinterest results</b> in a new tab. Aura does not scrape those sites or invent their results — the sample idea cards below are labelled sample, and anything you find can be saved back here.</p>
 <label>1 · Choose a niche</label><div class="chips" id="niches"></div>
+<div class="rowBtns"><button class="btn sun edit-only" onclick="go('custom')">✨ Create my own niche</button></div>
 <div class="grid g3">
-<div><label>Age group</label><select id="age"><option>2–4 years</option><option selected>4–7 years</option><option>7–10 years</option><option>Family</option></select></div>
-<div><label>Video length</label><select id="ideaLen"><option>5 minutes</option><option selected>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>60 minutes</option></select></div>
-<div><label>Format</label><select id="ideaFmt"><option>Story adventure</option><option>Learn &amp; sing</option><option>Bedtime calm</option><option>Quiz &amp; play-along</option><option> moral tale</option></select></div>
+<div><label for="ideaKeyword">2 · Keyword (optional)</label><input id="ideaKeyword" placeholder="e.g. counting songs, brave fox, bedtime train" oninput="updateSearchLinks()"></div>
+<div><label>Age group</label><select id="age" onchange="updateSearchLinks()"><option>2–4 years</option><option selected>4–7 years</option><option>7–10 years</option><option>Family</option></select></div>
+<div><label>Video length</label><select id="ideaLen" onchange="renderSampleIdeas()"><option>5 minutes</option><option selected>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>60 minutes</option></select></div>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-<button class="btn primary edit-only" onclick="searchIdeas()">Search viral ideas</button>
-<button class="btn ghost" onclick="pinterestIdeas()">Search Pinterest inspiration ↗</button>
+<div class="grid g2" style="margin-top:16px">
+<div><label>Format</label><select id="ideaFmt" onchange="updateSearchLinks()"><option>Story adventure</option><option>Learn &amp; sing</option><option>Bedtime calm</option><option>Quiz &amp; play-along</option><option>Moral tale</option></select></div>
+<div><label>3 · Sources to search</label><div class="chips">
+<button type="button" class="toggleBtn on" id="srcYoutube" onclick="flipSource(this,'youtube')">▶ YouTube · On</button>
+<button type="button" class="toggleBtn on" id="srcPinterest" onclick="flipSource(this,'pinterest')">📌 Pinterest · On</button></div></div>
 </div>
-<p class="small">Pinterest opens in a new tab for moodboards and format inspiration. Confirm you own or have a licence for anything you reuse — unconfirmed pins cannot be rendered or published from Aura.</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="srcCard on" id="ytCard"><h3>▶ Search YouTube</h3><p class="small">Opens real YouTube search results for this query in a new tab. Look at titles, lengths and formats that work — then make an original story, never a copy.</p><p class="queryBox" id="ytQuery"></p>
+<a class="btn primary" id="ytSearchLink" href="https://www.youtube.com/results?search_query=kids+animated+story" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Search YouTube ↗</a></div>
+<div class="srcCard on" id="pinCard"><h3>📌 Search Pinterest</h3><p class="small">Opens real Pinterest search for moodboards, character looks and free-clip inspiration in a new tab. <b>Rights check:</b> only reuse a pin if you own it or have a licence — unconfirmed pins are blocked from render and publish.</p><p class="queryBox" id="pinQuery"></p>
+<a class="btn primary" id="pinSearchLink" href="https://www.pinterest.com/search/pins/?q=kids+animation+inspiration" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Search Pinterest ↗</a></div>
+</div>
+<label for="foundLink">Found something? Paste the YouTube or Pinterest link to save it as an idea</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="foundLink" placeholder="https://www.youtube.com/watch?v=… or https://www.pinterest.com/pin/…" style="flex:1;min-width:220px"><button class="btn teal edit-only" onclick="saveFoundLink()">Save found link</button></div>
+<p class="small" id="foundMsg">Pinterest links are saved with rights unconfirmed until you confirm you own or licensed the media.</p>
+<div class="rowBtns"><button class="btn ghost edit-only" onclick="searchIdeas()">Generate sample idea cards (1 credit)</button></div>
+<p class="small">Sample cards are starting points from Aura, <b>not live YouTube or Pinterest results</b> and carry no view counts or scores.</p>
 </div>
 <div class="grid g3" id="ideaGrid" style="margin-top:16px"></div>
+<div class="card" style="margin-top:16px"><h3>Saved ideas — reuse any time</h3><div id="savedIdeas"><p class="small">No saved ideas yet. Save a sample card or paste a link you found on YouTube or Pinterest.</p></div></div>
+</section>
+
+<!-- CUSTOM STUDIO -->
+<section class="panel" id="panel-custom">
+<div class="card"><h2>✨ Custom Studio — make it yours</h2><p class="sub">Create your own niche, art style and series, then save and reuse them across stories, AI automation and publishing. Everything here is kept in this tab — export your workspace from Config to keep a copy between visits.</p>
+<div class="rowBtns"><button class="btn primary edit-only" onclick="go('characters')">🦊 My characters</button><button class="btn teal edit-only" onclick="go('story')">📖 My stories</button><button class="btn sun edit-only" onclick="go('automation')">🤖 AI story automation</button></div></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card"><h3>My custom niches</h3>
+<label for="cnName">Niche name</label><input id="cnName" placeholder="e.g. Yoruba folktales for diaspora kids">
+<label for="cnAudience">Audience</label><input id="cnAudience" placeholder="e.g. Ages 4–8, families abroad">
+<label for="cnKeywords">Search keywords</label><input id="cnKeywords" placeholder="e.g. Anansi, talking drum, village tales">
+<label for="cnTone">Tone / lesson style</label><input id="cnTone" placeholder="e.g. Warm, funny, proverb at the end">
+<div class="rowBtns"><button class="btn primary edit-only" id="cnSave" onclick="saveCustom('niches')">Save niche</button><button class="btn ghost" onclick="clearCustomForm('niches')">Clear</button></div>
+<div id="customNiches"></div></div>
+<div class="card"><h3>My custom styles</h3>
+<label for="csName">Style name</label><input id="csName" placeholder="e.g. Soft clay storybook">
+<label for="csLook">Look</label><input id="csLook" placeholder="e.g. Rounded 3D, soft light, big eyes">
+<label for="csPalette">Colours</label><input id="csPalette" placeholder="e.g. Mango, teal, warm cream">
+<label for="csCamera">Camera / movement</label><input id="csCamera" placeholder="e.g. Gentle pans, no fast cuts">
+<div class="rowBtns"><button class="btn primary edit-only" id="csSave" onclick="saveCustom('styles')">Save style</button><button class="btn ghost" onclick="clearCustomForm('styles')">Clear</button></div>
+<div id="customStyles"></div></div>
+<div class="card"><h3>My custom series</h3>
+<label for="ceName">Series name</label><input id="ceName" placeholder="e.g. Tales from Grandma's Compound">
+<label for="ceCadence">Episodes per week</label><select id="ceCadence"><option>1</option><option selected>2</option><option>3</option><option>5</option></select>
+<label for="ceLength">Episode length</label><select id="ceLength"><option>5 minutes</option><option selected>10 minutes</option><option>15 minutes</option><option>30 minutes</option><option>60 minutes</option></select>
+<label for="ceArc">Series promise / lesson arc</label><input id="ceArc" placeholder="e.g. One proverb and one kind choice each episode">
+<div class="rowBtns"><button class="btn primary edit-only" id="ceSave" onclick="saveCustom('series')">Save series</button><button class="btn ghost" onclick="clearCustomForm('series')">Clear</button></div>
+<div id="customSeries"></div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>My saved stories</h3><div id="customStories"><p class="small">No saved stories yet — write your own in Create Story, or save one from AI automation.</p></div></div>
+<div class="card"><h3>My saved ideas</h3><div id="customIdeas"><p class="small">No saved ideas yet — save one from Niches &amp; Viral Ideas.</p></div></div>
+</div>
+</section>
+
+<!-- AI AUTOMATION -->
+<section class="panel" id="panel-automation">
+<div class="grid g2">
+<div class="card"><h2>🤖 AI story automation</h2><p class="sub">Give Aura a niche, a saved idea or your own prompt. It drafts the title, outline, chapters, scenes, dialogue, characters and hashtags, then sends them to the storyboard, automatic editor and render queue — with a preview before anything renders or posts.</p>
+<label for="autoSource">Start from</label><select id="autoSource" onchange="autoSourceChange()"><option value="niche">My niche</option><option value="idea">A saved idea</option><option value="prompt" selected>My own prompt</option></select>
+<label for="autoIdea">Saved idea</label><select id="autoIdea"></select>
+<label for="autoPrompt">Your prompt / story idea</label><textarea id="autoPrompt" placeholder="e.g. A shy baby elephant who is afraid of thunder learns to count the seconds between lightning and thunder with her friends, and helps the village animals feel calm.">A small lighthouse on a windy island loses its light on the night the baby turtles hatch, and must ask friends for help.</textarea>
+<label for="autoNiche">Niche</label><select id="autoNiche"></select>
+<div class="grid g2">
+<div><label for="autoMins">Length (minutes)</label><input id="autoMins" type="number" min="5" max="60" value="12"></div>
+<div><label for="autoAge">Age group</label><select id="autoAge"><option>2–4 years</option><option selected>4–7 years</option><option>7–10 years</option><option>Family</option></select></div>
+<div><label for="autoStyle">Art style</label><select id="autoStyle"></select></div>
+<div><label for="autoSeries">Series</label><select id="autoSeries"></select></div>
+</div>
+<label for="autoTone">Tone</label><select id="autoTone"><option>Warm &amp; funny</option><option>Calm bedtime</option><option>Exciting adventure</option><option>Learn &amp; sing</option></select>
+<label>Automation mode</label>
+<div class="grid g3" id="autoModes">
+<button type="button" class="modeBtn" data-mode="full" onclick="setAutoMode('full')"><b>⚡ Fully automated</b><br><span class="small">Drafts everything and loads storyboard + editor. Stops at the preview gate before render/post.</span></button>
+<button type="button" class="modeBtn on" data-mode="semi" onclick="setAutoMode('semi')"><b>✅ Semi-auto approve</b><br><span class="small">You approve outline, then scenes, then storyboard, then preview.</span></button>
+<button type="button" class="modeBtn" data-mode="manual" onclick="setAutoMode('manual')"><b>✍️ Manual</b><br><span class="small">Outline only — you edit and push each stage yourself.</span></button>
+</div>
+<div class="rowBtns"><button class="btn primary edit-only" onclick="runAutomation()">Run AI story automation (8 credits)</button></div>
+<p class="small">Runs on Aura's in-app story engine. Connect a story model key (Muse / Gemini / Groq / Ollama) in Config for live model generation — either way, edit and preview before rendering.</p></div>
+<div class="card"><h3>Automation pipeline</h3>
+<div class="steps" id="autoSteps"></div>
+<div id="autoOut"><p class="small">Your automated draft will appear here: title options, hashtags, outline and chapters, characters, scenes with dialogue — then storyboard, editor, preview and render queue.</p></div></div>
+</div>
 </section>
 
 <!-- STORY -->
@@ -202,24 +286,46 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <label>Niche</label><input id="storyNiche" value="Kindness &amp; courage">
 <label>Lesson / moral</label><input id="storyMoral" value="Being brave means helping even when you feel small">
 <label>Target length (minutes)</label><input id="storyMins" type="number" min="5" max="60" value="12">
+<label>Art style</label><select id="storyStyle"></select>
+<label>Series</label><select id="storySeries"></select>
+<label>Characters in this story</label><input id="storyCharacters" placeholder="e.g. Lulu, Pip, Nina — add your own from Characters">
+<label>Ending</label><input id="storyEnding" placeholder="e.g. Everyone sings the recap song under the stars">
 <label>Story seed</label><textarea id="storySeed">A small lighthouse on a windy island loses its light on the night the baby turtles hatch, and must ask friends for help.</textarea>
-<button class="btn primary edit-only" style="margin-top:14px" onclick="genStory()">Generate story outline</button>
+<div class="rowBtns"><button class="btn primary edit-only" onclick="genStory()">Generate story outline</button>
+<button class="btn teal edit-only" id="storySaveBtn" onclick="saveStory()">💾 Save my story</button>
+<button class="btn sun edit-only" onclick="storyToAutomation()">🤖 Automate this story with AI</button>
+<button class="btn ghost" onclick="clearStoryForm()">New story</button></div>
 <p class="small">Uses your configured story model (Muse / Gemini / Groq / Ollama). With no key connected, Aura builds a local outline you can edit.</p></div>
 <div class="card"><h2>Outline</h2><div id="outline"><p class="small">Generate an outline to see chapters, hooks and scene beats sized for your target length.</p></div></div>
-</div></section>
+</div>
+<div class="card" style="margin-top:16px"><h3>My saved stories — load, edit, reuse or delete</h3><div id="savedStories"><p class="small">No saved stories yet. Write your own above and press “Save my story”.</p></div></div>
+</section>
 
 <!-- CHARACTERS -->
 <section class="panel" id="panel-characters">
 <div class="top"><div><h2>Characters</h2><p class="sub">Lock a reference look, outfit, colours and voice so every scene stays consistent across a long video and a whole series.</p></div>
-<button class="btn primary edit-only" onclick="addCharacter()">+ Add character</button></div>
+<button class="btn primary edit-only" onclick="focusCharForm()">+ Create my character</button></div>
+<div class="card" style="margin-bottom:16px"><h3 id="charFormTitle">Create your own character</h3>
+<div class="grid g3">
+<div><label for="charName">Name</label><input id="charName" placeholder="e.g. Adaeze the Weaver Bird"></div>
+<div><label for="charGlyph">Icon</label><select id="charGlyph"><option>🦊</option><option>🐭</option><option>🚂</option><option>🐢</option><option>🐝</option><option>🦁</option><option>🐘</option><option>🦉</option><option>🤖</option><option>⭐</option></select></div>
+<div><label for="charVoice">Voice</label><select id="charVoice"><option>Warm young narrator (Kokoro)</option><option>Cheerful child voice (Piper)</option><option>Calm bedtime voice (Kokoro)</option><option>Funny sidekick voice (Piper)</option><option>My own recorded voice</option></select></div>
+</div>
+<label for="charLook">Look, outfit &amp; colours (locked for every scene)</label><input id="charLook" placeholder="e.g. Small weaver bird, coral scarf, teal boots, big kind eyes">
+<div class="grid g2">
+<div><label for="charPersonality">Personality</label><input id="charPersonality" placeholder="e.g. Brave, a little shy, loves helping"></div>
+<div><label for="charCatchphrase">Catchphrase</label><input id="charCatchphrase" placeholder="e.g. “Small wings, big heart!”"></div>
+</div>
+<div class="rowBtns"><button class="btn primary edit-only" id="charSaveBtn" onclick="saveCharacter()">Save character</button><button class="btn ghost" onclick="clearCharForm()">Clear</button></div>
+<p class="small" id="charCapNote"></p></div>
 <div class="grid g3" id="charGrid"></div>
 </section>
 
 <!-- STORYBOARD -->
 <section class="panel" id="panel-storyboard">
 <div class="card"><h2>Storyboard</h2><p class="sub">Approve or regenerate each scene on its own — no need to redo the whole episode. Preview before anything renders.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="preview('Storyboard preview','6 scenes · 12 minutes · 16:9 · captions on · music: gentle piano')">Preview storyboard</button>
-<button class="btn teal edit-only" onclick="queueRender('The Brave Little Lighthouse — 12 min')">Queue render</button></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="previewStoryboard()">Preview storyboard</button>
+<button class="btn teal edit-only" onclick="queueStoryboardRender()">Queue render</button></div></div>
 <div class="grid g3" id="sceneGrid" style="margin-top:16px"></div>
 </section>
 
@@ -287,6 +393,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <div class="grid g2">
 <div class="card"><h2>Publish / Schedule</h2>
 <label>Episode title</label><input id="pubTitle" value="The Brave Little Lighthouse 🗼 A Story About Courage | 12-Minute Kids Story">
+<label>Description &amp; hashtags</label><textarea id="pubDesc" placeholder="Episode description and hashtags from your story or AI automation"></textarea>
 <label>Channel</label><select id="pubChannel"><option>YouTube</option><option>Facebook Page</option><option>TikTok</option><option>Instagram</option><option>Pinterest</option></select>
 <label>Facebook Page URL (link, not a handle)</label><input id="fbUrl" placeholder="https://www.facebook.com/YourPageName">
 <p class="small">Facebook needs the full Page link/URL — a @handle alone will be rejected.</p>
@@ -382,7 +489,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <label class="btn ghost" style="margin:0;display:inline-flex;align-items:center">⬆ Import<input type="file" accept=".json" style="display:none" onchange="importWs(this)"></label></div>
 <p class="small">Saves in this tab only — export to keep your workspace between visits.</p>
 <h3 style="margin-top:18px">Help — how to use Aura</h3>
-<ol class="small" style="line-height:1.9"><li><b>Sign up</b> as a client (name, email, password, workspace, niche, plan, role) — or sign in, switch account, or press <b>Start fresh</b> for a clean workspace. Follow the first-run checklist on the Dashboard.</li><li>Pick a niche in <b>Niches &amp; Viral Ideas</b> and search.</li><li>Send an idea to <b>Create Story</b>, set length 5–60 min.</li><li>Lock <b>Characters</b>, approve the <b>Storyboard</b>.</li><li>Let the <b>Automatic Editor</b> assemble it; chat to adjust.</li><li>Preview, queue in <b>Render Queue</b>, then <b>Publish / Schedule</b>.</li><li>Track <b>Analytics</b> and work the <b>Monetization</b> checklist.</li></ol>
+<ol class="small" style="line-height:1.9"><li><b>Sign up</b> as a client (name, email, password, workspace, niche, plan, role) — or sign in, switch account, or press <b>Start fresh</b> for a clean workspace. Follow the first-run checklist on the Dashboard.</li><li>Pick or create your own niche in <b>Custom Studio</b>, then search real <b>YouTube &amp; Pinterest</b> results from <b>Niches &amp; Viral Ideas</b> and save what you find.</li><li>Create your own characters, style, series and story — or run <b>AI Story Automation</b> (fully automated, semi-auto approve, or manual).</li><li>Send an idea to <b>Create Story</b>, set length 5–60 min.</li><li>Lock <b>Characters</b>, approve the <b>Storyboard</b>.</li><li>Let the <b>Automatic Editor</b> assemble it; chat to adjust.</li><li>Preview, queue in <b>Render Queue</b>, then <b>Publish / Schedule</b>.</li><li>Track <b>Analytics</b> and work the <b>Monetization</b> checklist.</li></ol>
 </div></div>
 </section>
 
@@ -400,7 +507,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;bor
 <div class="toast" id="toast"></div>
 
 <script>
-var TABS=[["dashboard","🏠 Dashboard","Your production board for animated long videos."],["ideas","🔥 Niches & Viral Ideas","Pick a niche, then search viral formats."],["story","📖 Create Story","Story, chapters and hooks sized to your length."],["characters","🦊 Characters","Locked looks and voices for consistency."],["storyboard","🎬 Storyboard","Approve or regenerate scene by scene."],["editor","✂️ Automatic Editor","Timeline plus a chat editor."],["long","⏱ Long Video Builder","5–60 minute calculator, chapters and batch queue."],["render","🖥 Render Queue","Honest queue until GPU/API is connected."],["library","🗂 Library","Episodes, media and rights status."],["series","🔁 Series Automation","Winning formats on a weekly cadence."],["publish","🚀 Publish / Schedule","Preview before anything posts."],["analytics","📈 Analytics","Watch time and retention (sample workspace)."],["money","💰 Monetization","Plans, credits and the YouTube checklist."],["config","⚙️ Config / Settings","Best free models, keys, downloads and help."]];
+var TABS=[["dashboard","🏠 Dashboard","Your production board for animated long videos."],["ideas","🔥 Niches & Viral Ideas","Search real YouTube & Pinterest results for your niche."],["custom","✨ Custom Studio","Your own niche, style, series, stories and ideas."],["automation","🤖 AI Story Automation","Prompt to outline, scenes, storyboard and render queue."],["story","📖 Create Story","Story, chapters and hooks sized to your length."],["characters","🦊 Characters","Locked looks and voices for consistency."],["storyboard","🎬 Storyboard","Approve or regenerate scene by scene."],["editor","✂️ Automatic Editor","Timeline plus a chat editor."],["long","⏱ Long Video Builder","5–60 minute calculator, chapters and batch queue."],["render","🖥 Render Queue","Honest queue until GPU/API is connected."],["library","🗂 Library","Episodes, media and rights status."],["series","🔁 Series Automation","Winning formats on a weekly cadence."],["publish","🚀 Publish / Schedule","Preview before anything posts."],["analytics","📈 Analytics","Watch time and retention (sample workspace)."],["money","💰 Monetization","Plans, credits and the YouTube checklist."],["config","⚙️ Config / Settings","Best free models, keys, downloads and help."]];
 var PLANS={Free:{price:"€0",credits:50,maxMins:10,maxChars:3,note:"Try the flow · 720p · watermark-free previews"},Creator:{price:"€19.99/mo",credits:600,maxMins:30,maxChars:10,note:"For one channel · 1080p · series automation"},Studio:{price:"€49.99/mo",credits:2000,maxMins:60,maxChars:30,note:"Multiple series · 4K · priority queue"},Agency:{price:"€99.99/mo",credits:6000,maxMins:60,maxChars:100,note:"Client channels · team roles · highest caps"}};
 var used=38, niche="Kindness & courage", currentPlan="Creator", currentRole="Creator", checklist={}, showChecklist=false, freshArmed=false;
 var accounts=[{id:"sample",name:"Sample workspace",email:"",password:"",workspace:"Sample workspace",niche:"Kindness & courage",plan:"Creator",role:"Creator",isSample:true,state:null}];
@@ -413,8 +520,8 @@ applyRole();var t=TABS.filter(function(x){return x[0]===id})[0];document.getElem
 function toast(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3400)}
 function preview(title,body){markCheck('preview');document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML='<div style="height:220px;border-radius:16px;overflow:hidden;margin-bottom:14px">'+art('#ffb703','#ff6b5e','▶')+'</div><p>'+body+'</p><p>Preview first, always — nothing renders or posts until you approve this.</p>';document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function art(c1,c2,glyph){return '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="'+c1+'"/><circle cx="320" cy="48" r="34" fill="#fff3c4"/><path d="M0 170 Q100 110 200 160 T400 150 V220 H0Z" fill="'+c2+'"/><circle cx="120" cy="105" r="42" fill="#ffffff" opacity=".9"/><text x="120" y="122" font-size="44" text-anchor="middle">'+glyph+'</text><circle cx="245" cy="125" r="26" fill="#ffffff" opacity=".75"/></svg>'}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function art(c1,c2,glyph){c1=/^#[0-9a-fA-F]{3,8}$/.test(c1)?c1:'#ffb703';c2=/^#[0-9a-fA-F]{3,8}$/.test(c2)?c2:'#ff6b5e';glyph=esc(String(glyph||'⭐').slice(0,4));return '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="'+c1+'"/><circle cx="320" cy="48" r="34" fill="#fff3c4"/><path d="M0 170 Q100 110 200 160 T400 150 V220 H0Z" fill="'+c2+'"/><circle cx="120" cy="105" r="42" fill="#ffffff" opacity=".9"/><text x="120" y="122" font-size="44" text-anchor="middle">'+glyph+'</text><circle cx="245" cy="125" r="26" fill="#ffffff" opacity=".75"/></svg>'}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 /* credits, role, caps, accounts */
 function planCap(){return PLANS[currentPlan]}
 function refreshCredits(){var p=planCap();var left=Math.max(0,p.credits-used);
@@ -437,15 +544,15 @@ card.innerHTML='<h2>First-run checklist</h2><p class="sub">Welcome to '+esc(curr
 +CHECKS.map(function(c){var d=!!checklist[c[0]];return '<li class="checkItem'+(d?' done':'')+'"><span style="display:flex;gap:12px;align-items:center"><span class="dot">'+(d?'✓':'')+'</span><span>'+c[1]+'</span></span><button class="btn '+(d?'ghost':'teal')+'" onclick="go(\''+c[2]+'\')">'+c[3]+'</button></li>'}).join('')
 +'</ul>'+(done===CHECKS.length?'<p class="small" style="margin-top:12px"><b>All set 🎉</b> Your studio is ready — keep the series going from Series Automation.</p>':'')}
 function initials(name){return name.trim().split(/\s+/).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')||'A'}
-function snapshot(){return JSON.parse(JSON.stringify({BOARD:BOARD,CHARS:CHARS,SCENES:SCENES,JOBS:JOBS,LIB:LIB,used:used,niche:niche,checklist:checklist,showChecklist:showChecklist}))}
+function snapshot(){return JSON.parse(JSON.stringify({BOARD:BOARD,CHARS:CHARS,SCENES:SCENES,JOBS:JOBS,LIB:LIB,used:used,niche:niche,checklist:checklist,showChecklist:showChecklist,CUSTOM:CUSTOM,STORIES:STORIES,SAVED_IDEAS:SAVED_IDEAS}))}
 function saveCurrent(){currentAccount.plan=currentPlan;currentAccount.role=currentRole;currentAccount.niche=niche;currentAccount.state=snapshot()}
-function freshState(){return {BOARD:{Ideas:[],Scripting:[],Storyboard:[],Rendering:[],Ready:[]},CHARS:[],SCENES:[],JOBS:[],LIB:[],used:0,niche:niche,checklist:{},showChecklist:true}}
-function restoreState(st){BOARD=st.BOARD;CHARS=st.CHARS;SCENES=st.SCENES;JOBS=st.JOBS;LIB=st.LIB;used=st.used;niche=st.niche;checklist=st.checklist||{};showChecklist=!!st.showChecklist}
+function freshState(){return {BOARD:{Ideas:[],Scripting:[],Storyboard:[],Rendering:[],Ready:[]},CHARS:[],SCENES:[],JOBS:[],LIB:[],used:0,niche:niche,checklist:{},showChecklist:true,CUSTOM:{niches:[],styles:[],series:[]},STORIES:[],SAVED_IDEAS:[]}}
+function restoreState(st){BOARD=st.BOARD;CHARS=st.CHARS;SCENES=st.SCENES;JOBS=st.JOBS;LIB=st.LIB;used=st.used;niche=st.niche;checklist=st.checklist||{};showChecklist=!!st.showChecklist;CUSTOM=st.CUSTOM||{niches:[],styles:[],series:[]};STORIES=st.STORIES||[];SAVED_IDEAS=st.SAVED_IDEAS||[];AUTO_RESULT=null;editingStory=-1;editingChar=-1;EDITING={niches:-1,styles:-1,series:-1}}
 function resetExtras(){document.getElementById('outline').innerHTML='<p class="small">Generate an outline to see chapters, hooks and scene beats sized for your target length.</p>';
 document.getElementById('ideaGrid').innerHTML='';document.getElementById('scheduled').innerHTML='<p class="small">Nothing scheduled yet in this session.</p>';
 document.getElementById('batch').innerHTML='<p class="small">No batches yet. Add chapters and Aura renders them in order, retrying failed scenes only.</p>';
 document.getElementById('seriesList').innerHTML='<p class="small">Plan a series to see the next episodes with lessons and hooks.</p>';
-document.getElementById('storyNiche').value=niche;syncNicheChips()}
+document.getElementById('storyNiche').value=niche;syncNicheChips();updateSearchLinks();var ao=document.getElementById('autoOut');if(ao)ao.innerHTML='<p class="small">Your automated draft will appear here: title options, hashtags, outline and chapters, characters, scenes with dialogue — then storyboard, editor, preview and render queue.</p>';renderAutoSteps()}
 function syncNicheChips(){document.querySelectorAll('#niches .chip').forEach(function(c){c.classList.toggle('on',c.textContent===niche)})}
 function applyAccountUI(){currentPlan=currentAccount.plan;currentRole=currentAccount.role;
 document.getElementById('acctAvatar').textContent=initials(currentAccount.name);
@@ -466,7 +573,7 @@ document.getElementById('anChartCard').style.display=sample?'block':'none';
 document.getElementById('nextMove').innerHTML=sample
 ?'<h3>Today’s best next move</h3><p class="small">“The Brave Little Lighthouse” is storyboard-ready. Approve its scenes, preview the automatic edit, then queue the 12-minute render.</p><button class="btn teal" onclick="go(\'storyboard\')">Open storyboard</button>'
 :'<h3>Today’s best next move</h3><p class="small">Start with your niche — search viral ideas for “'+esc(niche)+'”, then turn the best one into a story.</p><button class="btn teal edit-only" onclick="go(\'ideas\')">Find viral ideas</button>';
-renderBoard();renderChars();renderScenes();renderJobs();renderLib();renderChecklist();refreshCredits();calcLong();applyRole()}
+renderBoard();renderChars();renderScenes();renderJobs();renderLib();renderChecklist();renderCustom();renderStories();renderSavedIdeas();syncCustomOptions();renderSampleIdeas();refreshCredits();calcLong();applyRole()}
 function switchTo(acct){saveCurrent();currentAccount=acct;
 if(acct.state)restoreState(JSON.parse(JSON.stringify(acct.state)));
 else if(acct.isSample){/* first entry: sample data already loaded */}
@@ -488,8 +595,10 @@ if(ws.length<2){err.textContent='Please name your workspace / studio.';return fa
 if(accounts.some(function(a){return a.email&&a.email.toLowerCase()===email.toLowerCase()})){err.textContent='An account with that email already exists in this tab — sign in instead.';showAuth('signin');document.getElementById('siEmail').value=email;return false}
 if(!document.getElementById('suTerms').checked){err.textContent='Please agree to the Terms of Service and Privacy Policy to continue.';return false}
 err.textContent='';niche=document.getElementById('suNiche').value;
+if(niche==='__custom'){niche=document.getElementById('suCustomNiche').value.trim();if(niche.length<3){err.textContent='Please name your custom niche (at least 3 characters).';return false}}
 var acct={id:'acct'+Date.now(),name:name,email:email,password:pw,workspace:ws,niche:niche,plan:radioVal('suPlan')||'Free',role:radioVal('suRole')||'Creator',isSample:false,state:null};
 accounts.push(acct);switchTo(acct);
+if(NICHES.indexOf(niche)===-1&&!CUSTOM.niches.some(function(x){return x.name===niche})){CUSTOM.niches.push({name:niche,audience:'',keywords:'',tone:''});renderCustom();syncCustomOptions();renderNicheChips()}
 toast('Welcome, '+name.split(' ')[0]+' 🎉 '+ws+' is ready — fresh workspace, '+acct.plan+' plan, '+acct.role+' role.');
 return false}
 function doSignin(e){e.preventDefault();var err=document.getElementById('siError');
@@ -527,47 +636,157 @@ restoreState(freshState());saveCurrent();resetExtras();applyAccountUI();closeAcc
 toast('Fresh start ✓ '+currentAccount.workspace+' cleared, credits reset, checklist back on')}
 /* board */
 var BOARD={"Ideas":[["Counting with Coco — 10 min","Numbers & songs"],["The Sleepy Train — 20 min","Bedtime calm"]],"Scripting":[["Sharing Is Caring Cake — 8 min","Kindness"]],"Storyboard":[["The Brave Little Lighthouse — 12 min","Courage"],["Milo Fixes the Rainbow — 15 min","Colours"]],"Rendering":[["ABC Animal Parade — 30 min","Queued · GPU not connected"]],"Ready":[["Wash Your Hands Song — 5 min","Ready to schedule"],["Goodnight, Little Fox — 10 min","Ready to schedule"]]};
-function renderBoard(){document.getElementById('board').innerHTML=Object.keys(BOARD).map(function(k){return '<div class="col"><h3>'+k+'</h3>'+(BOARD[k].length?BOARD[k].map(function(j){return '<div class="job"><b>'+j[0]+'</b><span class="small">'+j[1]+'</span></div>'}).join(''):'<p class="small">Nothing here yet.</p>')+'</div>'}).join('');
+function renderBoard(){document.getElementById('board').innerHTML=Object.keys(BOARD).map(function(k){return '<div class="col"><h3>'+esc(k)+'</h3>'+(BOARD[k].length?BOARD[k].map(function(j){return '<div class="job"><b>'+esc(j[0])+'</b><span class="small">'+esc(j[1])+'</span></div>'}).join(''):'<p class="small">Nothing here yet.</p>')+'</div>'}).join('');
 var all=[];Object.keys(BOARD).forEach(function(k){all=all.concat(BOARD[k])});
 document.getElementById('statProd').textContent=all.length;
 document.getElementById('statMins').textContent=all.reduce(function(t,j){var m=j[0].match(/(\d+)\s*min/);return t+(m?+m[1]:0)},0)}
-/* niches + ideas */
+/* niches + viral search (YouTube + Pinterest) */
 var NICHES=["Kindness & courage","Numbers & counting","ABC & phonics","Bedtime calm","Animals & nature","Healthy habits","Colours & shapes","Songs & nursery rhymes","Space & science","Feelings & friendship"];
-document.getElementById('niches').innerHTML=NICHES.map(function(n){return '<button class="chip'+(n===niche?' on':'')+'" onclick="pickNiche(this,\''+n+'\')">'+n+'</button>'}).join('');
-function pickNiche(el,n){niche=n;currentAccount.niche=n;document.querySelectorAll('#niches .chip').forEach(function(c){c.classList.remove('on')});el.classList.add('on');document.getElementById('storyNiche').value=n}
+var CUSTOM={niches:[{name:"Sample: Grandma's folktales",audience:"Ages 4–8 (sample)",keywords:"folktales, talking animals, proverbs",tone:"Warm, funny, proverb at the end"}],styles:[{name:"Sample: Soft clay storybook",look:"Rounded 3D, soft light, big kind eyes",palette:"Mango, teal, warm cream",camera:"Gentle pans, no fast cuts"}],series:[{name:"Lighthouse Friends",cadence:"2",length:"15 minutes",arc:"One kind choice and a recap song each episode"}]};
+var STORIES=[],SAVED_IDEAS=[],CURRENT_IDEAS=[],SRC={youtube:true,pinterest:true},RIGHTS_PENDING=false;
+var EDITING={niches:-1,styles:-1,series:-1},editingStory=-1,editingChar=-1;
+function allNiches(){return NICHES.concat(CUSTOM.niches.map(function(x){return x.name}))}
+function renderNicheChips(){var el=document.getElementById('niches');if(!el)return;
+el.innerHTML=allNiches().map(function(n){return '<button class="chip'+(n===niche?' on':'')+'" onclick="pickNicheByName(this.dataset.n)" data-n="'+esc(n).replace(/"/g,'&quot;')+'">'+esc(n)+'</button>'}).join('')}
+function pickNicheByName(n){niche=n;currentAccount.niche=n;renderNicheChips();
+var sn=document.getElementById('storyNiche');if(sn)sn.value=n;
+var an=document.getElementById('autoNiche');if(an)an.value=n;
+var cn=CUSTOM.niches.filter(function(x){return x.name===n})[0];
+if(cn&&cn.keywords){var kw=document.getElementById('ideaKeyword');if(kw&&!kw.value)kw.value=cn.keywords}
+updateSearchLinks();renderSampleIdeas()}
+function pickNiche(el,n){pickNicheByName(n)}
+function flipSource(el,key){SRC[key]=!SRC[key];el.classList.toggle('on',SRC[key]);
+el.textContent=(key==='youtube'?'▶ YouTube':'📌 Pinterest')+' · '+(SRC[key]?'On':'Off');updateSearchLinks();renderSampleIdeas()}
+function searchQuery(source){var kw=(document.getElementById('ideaKeyword').value||'').trim();
+var age=document.getElementById('age').value,fmt=document.getElementById('ideaFmt').value.trim();
+var base=(kw?kw+' ':'')+niche+' kids animated story '+age+' '+fmt;
+if(source==='pinterest')base=(kw?kw+' ':'')+niche+' kids animation character design moodboard free clips';
+return base.replace(/\s+/g,' ').trim()}
+function updateSearchLinks(){var yt=document.getElementById('ytSearchLink');if(!yt)return;
+var yq=searchQuery('youtube'),pq=searchQuery('pinterest');
+yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(yq);
+document.getElementById('pinSearchLink').href='https://www.pinterest.com/search/pins/?q='+encodeURIComponent(pq);
+document.getElementById('ytQuery').textContent='YouTube query: “'+yq+'”';
+document.getElementById('pinQuery').textContent='Pinterest query: “'+pq+'”';
+document.getElementById('ytCard').classList.toggle('on',SRC.youtube);
+document.getElementById('pinCard').classList.toggle('on',SRC.pinterest);
+yt.style.opacity=SRC.youtube?'1':'.45';yt.style.pointerEvents=SRC.youtube?'auto':'none';var pl=document.getElementById('pinSearchLink');pl.style.opacity=SRC.pinterest?'1':'.45';pl.style.pointerEvents=SRC.pinterest?'auto':'none'}
 var HOOKS=["The Day {x} Almost Gave Up","{x} and the Missing {y}","Can {x} Fix It Before Bedtime?","{x} Learns to Share the {y}","The Great {y} Parade","{x} Says Sorry — and Means It"];
 var HEROES=["Pip the Fox","Lulu the Lighthouse","Coco the Counting Cat","Milo the Mouse","Nina the Night Train","Bibo the Baby Elephant"];
 var PROPS=["Rainbow","Moon Cake","Singing Kite","Lost Star","Magic Backpack","Giggle Bell"];
-function searchIdeas(free){if(!free&&!spend(1,'Viral idea search'))return;markCheck('niche');var len=document.getElementById('ideaLen').value,age=document.getElementById('ideaFmt').value;
-var seed=niche.length+len.length;var html='';
+function renderSampleIdeas(){var grid=document.getElementById('ideaGrid');if(!grid)return;
+var len=document.getElementById('ideaLen').value,fmt=document.getElementById('ideaFmt').value.trim(),age=document.getElementById('age').value;
+var kw=(document.getElementById('ideaKeyword').value||'').trim();
+var seed=niche.length+len.length+kw.length;CURRENT_IDEAS=[];
 for(var i=0;i<6;i++){var title=HOOKS[(seed+i)%HOOKS.length].replace('{x}',HEROES[(seed+i*2)%HEROES.length]).replace('{y}',PROPS[(seed+i*3)%PROPS.length]);
-var score=78+((seed*7+i*13)%22);
-html+='<div class="card"><span class="pill">Viral score '+score+'</span><h3 style="margin-top:10px">'+title+'</h3><p class="small">'+niche+' · '+document.getElementById('age').value+' · '+len+' · '+age.trim()+'</p><p class="small">Hook in first 15 seconds, song recap at the end, chapter cards every ~5 minutes. Original story — inspired by format, never copied.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn teal edit-only" onclick="useIdea(\''+title.replace(/'/g,"")+'\')">Create story</button><button class="btn ghost" onclick="preview(\'Idea preview\',\''+title.replace(/'/g,"")+' — '+len+', chapters, captions and a recap song.\')">Preview</button></div></div>'}
-document.getElementById('ideaGrid').innerHTML=html;toast('Ideas for “'+niche+'” ready')}
+CURRENT_IDEAS.push({title:title,niche:niche,keyword:kw,source:'Sample idea',rights:'Original sample — make it your own',url:''})}
+grid.innerHTML=CURRENT_IDEAS.map(function(idea,i){
+return '<div class="card"><span class="pill sampleTag">Sample idea — not a live result</span><h3 style="margin-top:10px">'+esc(idea.title)+'</h3>'
++'<p class="small">'+esc(niche)+' · '+age+' · '+len+' · '+fmt+(kw?' · keyword: '+esc(kw):'')+'</p>'
++'<p class="small">Hook in the first 15 seconds, a song recap at the end, chapter cards every ~5 minutes. Check what is really working via the '+(SRC.youtube?'YouTube':'')+(SRC.youtube&&SRC.pinterest?' and ':'')+(SRC.pinterest?'Pinterest':'')+' search above, then write an original story.</p>'
++(SRC.pinterest?'<p class="small">📌 Pinterest inspiration needs a rights check before you reuse any pin, clip or graphic.</p>':'')
++'<div class="rowBtns"><button class="btn teal edit-only" onclick="useIdeaByIndex('+i+')">Create story</button>'
++'<button class="btn sun edit-only" onclick="automateIdeaByIndex('+i+')">🤖 AI automate</button>'
++'<button class="btn ghost edit-only" onclick="saveIdeaByIndex('+i+')">Save idea</button>'
++'<button class="btn ghost" onclick="previewIdea('+i+')">Preview</button></div></div>'}).join('');
+applyRole()}
+function searchIdeas(free){if(!free){if(!spend(1,'Sample idea cards'))return;markCheck('niche')}
+updateSearchLinks();renderSampleIdeas();if(!free)toast('Sample ideas for “'+niche+'” ready — use the YouTube/Pinterest buttons for real results')}
+function previewIdea(i){var idea=CURRENT_IDEAS[i];if(!idea)return;
+preview('Idea preview','<b>'+esc(idea.title)+'</b><br>Sample idea for '+esc(idea.niche)+' — '+document.getElementById('ideaLen').value+', chapters, captions and a recap song. Search YouTube/Pinterest above to see real formats first.')}
 function useIdea(t){document.getElementById('storyTitle').value=t;go('story');toast('Sent to Create Story')}
-function pinterestIdeas(){window.open('https://www.pinterest.com/search/pins/?q='+encodeURIComponent(niche+' kids animation inspiration'),'_blank');toast('Pinterest opened — confirm rights before reusing anything')}
+function useIdeaByIndex(i){var idea=CURRENT_IDEAS[i];if(!idea)return;
+document.getElementById('storyTitle').value=idea.title;document.getElementById('storyNiche').value=idea.niche;
+document.getElementById('storySeed').value='Original story inspired by the format: '+idea.title+' ('+idea.niche+'). Write it in your own words with your own characters.';
+RIGHTS_PENDING=!!SRC.pinterest;go('story');
+toast(RIGHTS_PENDING?'Story started — confirm Pinterest rights before render or publish':'Sent to Create Story')}
+function automateIdeaByIndex(i){var idea=CURRENT_IDEAS[i];if(!idea)return;prefillAutomation(idea)}
+function saveIdeaByIndex(i){var idea=CURRENT_IDEAS[i];if(!idea)return;addSavedIdea({title:idea.title,niche:idea.niche,source:'Sample idea',url:'',rights:'Original sample — make it your own'})}
+function addSavedIdea(idea){if(!canEdit())return;
+if(SAVED_IDEAS.some(function(x){return x.title===idea.title&&x.url===idea.url})){toast('That idea is already saved');return}
+SAVED_IDEAS.unshift(idea);renderSavedIdeas();renderCustom();populateAutoIdeas();toast('Idea saved — reuse it from Saved ideas or AI automation')}
+function saveFoundLink(){if(!canEdit())return;var url=document.getElementById('foundLink').value.trim();var msg=document.getElementById('foundMsg');
+var isYT=/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url),isPin=/^https:\/\/(www\.)?pinterest\.[a-z.]+\//.test(url);
+if(!isYT&&!isPin){msg.textContent='Please paste a real YouTube (youtube.com / youtu.be) or Pinterest (pinterest.com) link from your search.';return}
+var kw=(document.getElementById('ideaKeyword').value||'').trim();
+var idea={title:(isYT?'YouTube find':'Pinterest find')+' — '+(kw||niche),niche:niche,source:isYT?'YouTube':'Pinterest',url:url,rights:isPin?'Rights unconfirmed':'Inspiration only — make an original story'};
+addSavedIdea(idea);
+if(isPin){LIB.unshift([idea.title,'Pinterest inspiration · '+niche,'#ef476f','#ffb703','📌','Rights unconfirmed']);renderLib();
+msg.textContent='Saved to Saved ideas and Library with rights unconfirmed — confirm you own or licensed it before render or publish.'}
+else msg.textContent='Saved. Use it as format inspiration and write your own original story, characters and script.';
+document.getElementById('foundLink').value='';markCheck('niche')}
+function savedIdeaCard(idea,i){var pin=idea.source==='Pinterest';
+return '<div class="savedItem"><b>'+esc(idea.title)+'</b><br><span class="small">'+esc(idea.source)+' · '+esc(idea.niche)+' · '+esc(idea.rights)+'</span>'
++(idea.url?'<br><a href="'+esc(idea.url)+'" target="_blank" rel="noopener">Open original ↗</a>':'')
++'<div class="rowBtns"><button class="btn teal edit-only" onclick="useSavedIdea('+i+')">Create story</button>'
++'<button class="btn sun edit-only" onclick="automateSavedIdea('+i+')">🤖 AI automate</button>'
++(pin&&idea.rights==='Rights unconfirmed'?'<button class="btn ghost edit-only" onclick="confirmIdeaRights('+i+')">✅ I own / licensed this</button>':'')
++'<button class="btn ghost edit-only danger" onclick="deleteSavedIdea(this,'+i+')">Delete</button></div></div>'}
+function renderSavedIdeas(){var el=document.getElementById('savedIdeas');if(!el)return;
+el.innerHTML=SAVED_IDEAS.length?SAVED_IDEAS.map(savedIdeaCard).join(''):'<p class="small">No saved ideas yet. Save a sample card or paste a link you found on YouTube or Pinterest.</p>';applyRole()}
+function useSavedIdea(i){var idea=SAVED_IDEAS[i];if(!idea)return;
+document.getElementById('storyTitle').value=idea.title.replace(/^(YouTube|Pinterest) find — /,'');
+document.getElementById('storyNiche').value=idea.niche;
+document.getElementById('storySeed').value='Original story inspired by: '+idea.title+(idea.url?' ('+idea.url+')':'')+'. Write it in your own words with your own characters.';
+RIGHTS_PENDING=idea.source==='Pinterest'&&idea.rights==='Rights unconfirmed';go('story');
+toast(RIGHTS_PENDING?'Story started — Pinterest rights still unconfirmed, render/publish blocked until confirmed':'Sent to Create Story')}
+function automateSavedIdea(i){var idea=SAVED_IDEAS[i];if(idea)prefillAutomation(idea)}
+function confirmIdeaRights(i){if(!canEdit())return;SAVED_IDEAS[i].rights='Rights confirmed — owned/licensed';
+LIB.forEach(function(l){if(l[0]===SAVED_IDEAS[i].title)l[5]='Licensed'});renderLib();renderSavedIdeas();renderCustom();toast('Rights confirmed and saved ✓')}
+function deleteSavedIdea(btn,i){if(!canEdit())return;if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tap again to delete';return}
+SAVED_IDEAS.splice(i,1);renderSavedIdeas();renderCustom();populateAutoIdeas();toast('Saved idea deleted')}
+function pinterestIdeas(){updateSearchLinks();window.open(document.getElementById('pinSearchLink').href,'_blank');toast('Pinterest search opened — confirm rights before reusing anything')}
 /* story */
 function genStory(){var mins=Math.max(5,Math.min(60,+document.getElementById('storyMins').value||12));
 if(mins>planCap().maxMins){toast(currentPlan+' plan cap: episodes up to '+planCap().maxMins+' minutes. Upgrade in Monetization for longer episodes.');document.getElementById('storyMins').value=planCap().maxMins;go('money');return}
 if(!spend(5,'Story outline'))return;markCheck('story');
 var chapters=Math.max(1,Math.round(mins/5));var beats=["Hook: a small problem appears in the first 15 seconds","Meet the friends and the big feeling","First try — it almost works","Song break: sing the lesson together","Second try with help from friends","The kind choice that fixes it","Celebration + recap song","Gentle goodbye and next-episode tease"];
-var html='<p><b>'+esc(document.getElementById('storyTitle').value)+'</b> · '+mins+' min · '+chapters+' chapter(s)</p><p class="small">Moral: '+esc(document.getElementById('storyMoral').value)+'</p><ol class="small" style="line-height:1.9">'+beats.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ol><p class="small">≈'+(mins*130)+' narration words · ≈'+Math.round(mins*60/8)+' scenes at 8s each.</p><button class="btn teal edit-only" onclick="go(\'storyboard\')">Build storyboard</button>';
+var tags=hashtagsFor(document.getElementById('storyNiche').value,document.getElementById('storyTitle').value);
+var html='<p><b>'+esc(document.getElementById('storyTitle').value)+'</b> · '+mins+' min · '+chapters+' chapter(s)</p><p class="small">Moral: '+esc(document.getElementById('storyMoral').value)+'</p><ol class="small" style="line-height:1.9">'+beats.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ol><p class="small">≈'+(mins*130)+' narration words · ≈'+Math.round(mins*60/8)+' scenes at 8s each.</p><p class="small">'+tags+'</p>'+(RIGHTS_PENDING?'<p class="notice">⚠️ Pinterest rights unconfirmed — confirm rights in Saved ideas / Library before render or publish.</p>':'')+'<div class="rowBtns"><button class="btn teal edit-only" onclick="saveStory()">💾 Save my story</button><button class="btn sun edit-only" onclick="storyToAutomation()">🤖 Automate with AI</button><button class="btn ghost" onclick="go(\'storyboard\')">Build storyboard</button></div>';
 document.getElementById('outline').innerHTML=html;toast('Story outline ready')}
 /* characters */
 var CHARS=[["Lulu","🦊","#ffb703","#ff6b5e","Small lighthouse keeper fox, coral scarf, teal boots","Warm young narrator (Kokoro)"],["Pip","🐭","#00a99d","#6c5ce7","Tiny mouse inventor, round glasses, yellow overalls","Cheerful child voice (Piper)"],["Nina","🚂","#6c5ce7","#ef476f","Friendly night train, star lamp, navy paint","Calm bedtime voice (Kokoro)"]];
-function renderChars(){document.getElementById('charGrid').innerHTML=(CHARS.length?'':'<div class="card"><h3>No characters yet</h3><p class="small">Add your first character and lock their look, outfit, colours and voice.</p></div>')+CHARS.map(function(c,i){return '<div class="card scene"><div class="art">'+art(c[2],c[3],c[1])+'</div><div class="body"><h3>'+c[0]+'</h3><p class="small">'+c[4]+'</p><p class="small">Voice: '+c[5]+'</p><div class="toggle"><span><b>Reference lock</b></span><button class="btn ghost" onclick="flip(this)">On</button></div><button class="btn ghost edit-only" onclick="toast(\'New reference sheet queued for '+c[0]+' (FLUX/SDXL).\')">Regenerate reference</button></div></div>'}).join('');applyRole()}
-function addCharacter(){if(CHARS.length>=planCap().maxChars){toast(currentPlan+' plan cap: '+planCap().maxChars+' characters. Upgrade in Monetization for more.');go('money');return}
-if(!spend(1,'New character'))return;markCheck('character');var names=["Toto the Turtle","Bella the Bee","Rocco the Robot","Suki the Squirrel"];var n=names[CHARS.length%names.length];
-CHARS.push([n.split(' ')[0],"⭐","#ef476f","#ffb703",n+" — edit look, outfit and colours here","Piper voice"]);renderChars();toast(n+' added')}
+function renderChars(){var note=document.getElementById('charCapNote');
+if(note)note.textContent=CHARS.length+' of '+planCap().maxChars+' characters on '+currentPlan+' plan. Edit or delete any character, or reuse one in your story.';
+document.getElementById('charGrid').innerHTML=(CHARS.length?'':'<div class="card"><h3>No characters yet</h3><p class="small">Create your first character above and lock their look, outfit, colours and voice.</p></div>')+CHARS.map(function(c,i){return '<div class="card scene"><div class="art">'+art(c[2],c[3],c[1])+'</div><div class="body"><h3>'+esc(c[0])+'</h3><p class="small">'+esc(c[4])+'</p>'+(c[6]?'<p class="small">'+esc(c[6])+'</p>':'')+'<p class="small">Voice: '+esc(c[5])+'</p><div class="toggle"><span><b>Reference lock</b></span><button class="btn ghost" onclick="flip(this)">On</button></div><div class="rowBtns"><button class="btn ghost edit-only" onclick="editCharacter('+i+')">✏️ Edit</button><button class="btn teal edit-only" onclick="useCharacter('+i+')">Use in story</button><button class="btn ghost edit-only danger" onclick="deleteCharacter(this,'+i+')">Delete</button></div></div></div>'}).join('');applyRole()}
+function focusCharForm(){go('characters');var el=document.getElementById('charName');if(el)el.focus()}
+function clearCharForm(){editingChar=-1;['charName','charLook','charPersonality','charCatchphrase'].forEach(function(id){document.getElementById(id).value=''});
+document.getElementById('charFormTitle').textContent='Create your own character';document.getElementById('charSaveBtn').textContent='Save character'}
+function saveCharacter(){if(!canEdit())return;var name=document.getElementById('charName').value.trim();
+if(name.length<2){toast('Give your character a name first');return}
+var look=document.getElementById('charLook').value.trim()||'Edit look, outfit and colours here';
+var extra=[document.getElementById('charPersonality').value.trim(),document.getElementById('charCatchphrase').value.trim()].filter(Boolean).join(' · ');
+var colors=[["#ffb703","#ff6b5e"],["#00a99d","#6c5ce7"],["#6c5ce7","#ef476f"],["#ef476f","#ffb703"]];
+if(editingChar>=0){var old=CHARS[editingChar];CHARS[editingChar]=[name,document.getElementById('charGlyph').value,old[2],old[3],look,document.getElementById('charVoice').value,extra];toast(name+' updated ✓')}
+else{if(CHARS.length>=planCap().maxChars){toast(currentPlan+' plan cap: '+planCap().maxChars+' characters. Upgrade in Monetization for more.');go('money');return}
+if(!spend(1,'New character'))return;var col=colors[CHARS.length%colors.length];
+CHARS.push([name,document.getElementById('charGlyph').value,col[0],col[1],look,document.getElementById('charVoice').value,extra]);toast(name+' saved — reuse them in any story ✓')}
+markCheck('character');clearCharForm();renderChars()}
+function editCharacter(i){var c=CHARS[i];if(!c)return;editingChar=i;
+document.getElementById('charName').value=c[0];document.getElementById('charGlyph').value=c[1];
+document.getElementById('charLook').value=c[4];document.getElementById('charVoice').value=c[5];
+var parts=(c[6]||'').split(' · ');document.getElementById('charPersonality').value=parts[0]||'';
+document.getElementById('charCatchphrase').value=parts.slice(1).join(' · ')||'';
+document.getElementById('charFormTitle').textContent='Edit '+c[0];document.getElementById('charSaveBtn').textContent='Save changes';focusCharForm()}
+function deleteCharacter(btn,i){if(!canEdit())return;if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tap again to delete';return}
+var name=CHARS[i][0];CHARS.splice(i,1);if(editingChar===i)clearCharForm();renderChars();toast(name+' deleted')}
+function useCharacter(i){var c=CHARS[i];if(!c)return;var el=document.getElementById('storyCharacters');
+var names=el.value.split(',').map(function(x){return x.trim()}).filter(Boolean);
+if(names.indexOf(c[0])===-1)names.push(c[0]);el.value=names.join(', ');go('story');toast(c[0]+' added to your story cast')}
+function addCharacter(){focusCharForm()}
 function flip(b){b.textContent=b.textContent.trim()==='On'?'Off':'On'}
 /* storyboard */
 var SCENES=[["1 · Stormy night","Lulu sees the light flicker as turtles hatch.","#6c5ce7","#171a3d","🗼"],["2 · Asking for help","Pip brings glow-worm lanterns.","#00a99d","#ffb703","🐭"],["3 · Song break","Friends sing “Shine Together”.","#ffb703","#ef476f","🎵"],["4 · The big wave","Nina’s star lamp guides the boats.","#ef476f","#6c5ce7","🚂"],["5 · Light returns","Lulu chooses courage; the beam sweeps the bay.","#ff6b5e","#00a99d","✨"],["6 · Recap & goodbye","Recap song, gentle credits, next-episode tease.","#00a99d","#6c5ce7","🌙"]];
-function renderScenes(){document.getElementById('sceneGrid').innerHTML=(SCENES.length?'':'<div class="card"><h3>No storyboard yet</h3><p class="small">Create a story first, then build its storyboard scene by scene.</p><button class="btn teal edit-only" onclick="go(\'story\')">Create story</button></div>')+SCENES.map(function(s,i){return '<div class="card scene"><div class="art">'+art(s[2],s[3],s[4])+'</div><div class="body"><h3>'+s[0]+'</h3><p class="small">'+s[1]+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost edit-only" onclick="regenScene('+i+')">Regenerate</button><button class="btn teal edit-only" onclick="approveScene('+i+')">Approve</button></div></div></div>'}).join('')}
+function renderScenes(){document.getElementById('sceneGrid').innerHTML=(SCENES.length?'':'<div class="card"><h3>No storyboard yet</h3><p class="small">Create a story first, then build its storyboard scene by scene.</p><button class="btn teal edit-only" onclick="go(\'story\')">Create story</button></div>')+SCENES.map(function(s,i){return '<div class="card scene"><div class="art">'+art(s[2],s[3],s[4])+'</div><div class="body"><h3>'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost edit-only" onclick="regenScene('+i+')">Regenerate</button><button class="btn teal edit-only" onclick="approveScene('+i+')">Approve</button></div></div></div>'}).join('')}
+function previewStoryboard(){markCheck('preview');preview('Storyboard preview',SCENES.length+' scenes · '+document.getElementById('storyMins').value+' minutes · 16:9 · captions on · '+(RIGHTS_PENDING?'⚠️ Pinterest rights unconfirmed — confirm before render.':'rights clear for original media.'))}
+function queueStoryboardRender(){if(RIGHTS_PENDING){toast('Pinterest rights unconfirmed — confirm rights in Saved ideas / Library before rendering.');go('ideas');return}
+queueRender(document.getElementById('storyTitle').value+' — '+document.getElementById('storyMins').value+' min')}
 function approveScene(i){if(!canEdit())return;markCheck('storyboard');toast('Scene '+(i+1)+' approved ✓')}
 function regenScene(i){if(!spend(2,'Scene regeneration'))return;toast('Scene '+(i+1)+' queued for regeneration (2 credits) — preview before it replaces the approved scene')}
 /* editor */
 var TRACKS=[["Video",["Scene 1–2","Scene 3 song","Scene 4–5","Recap"],"#ff6b5e"],["Voice",["Narration","Dialogue","Narration","Goodbye"],"#6c5ce7"],["Music",["Gentle piano","Song","Warm strings","Lullaby"],"#00a99d"],["Captions",["Whisper SRT","Big friendly","Whisper SRT","End card"],"#ffb703"],["SFX",["Waves","Lanterns","Cheers","Night crickets"],"#ef476f"]];
-document.getElementById('timeline').innerHTML=TRACKS.map(function(t){return '<div class="track"><b>'+t[0]+'</b><div class="clips">'+t[1].map(function(c){return '<span class="clip" style="background:'+t[2]+'">'+c+'</span>'}).join('')+'</div></div>'}).join('');
+function renderTimeline(){document.getElementById('timeline').innerHTML=TRACKS.map(function(t){return '<div class="track"><b>'+t[0]+'</b><div class="clips">'+t[1].map(function(c){return '<span class="clip" style="background:'+esc(t[2])+'">'+esc(c)+'</span>'}).join('')+'</div></div>'}).join('')}
+renderTimeline();
 function movePlayhead(v){var m=Math.floor(v/60),s=v%60;document.getElementById('playLabel').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
 function editorAction(m){var c=document.getElementById('chat');c.innerHTML+='<div class="msg ai">'+m+'</div>';c.scrollTop=c.scrollHeight}
 function quickEdit(t){document.getElementById('chatInput').value=t;sendChat()}
@@ -594,8 +813,9 @@ document.getElementById('batch').innerHTML=Array.from({length:chapters},function
 queueRender(mins+'-minute episode ('+chapters+' chapter batches)',true,0);toast(chapters+' chapter batches queued')}
 /* render queue */
 var JOBS=[["ABC Animal Parade — 30 min","Wan 2.2 · 1080p"],["The Brave Little Lighthouse — 12 min","Wan 2.2 · 1080p"],["Goodnight, Little Fox — captions pass","Whisper + FFmpeg"]];
-function renderJobs(){document.getElementById('renderList').innerHTML=JOBS.map(function(j,i){return '<div class="job"><b>'+j[0]+'</b><span class="small">'+j[1]+' · Queued — connect GPU/API in Config to start</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" onclick="preview(\'Render preview\',\''+j[0].replace(/'/g,"")+' — settings, captions and loudness checked before rendering.\')">Preview</button><button class="btn ghost edit-only" onclick="removeJob('+i+')">Remove</button></div></div>'}).join('')||'<p class="small">Queue is empty.</p>';
+function renderJobs(){document.getElementById('renderList').innerHTML=JOBS.map(function(j,i){return '<div class="job"><b>'+esc(j[0])+'</b><span class="small">'+esc(j[1])+' · Queued — connect GPU/API in Config to start</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" onclick="previewJob('+i+')">Preview</button><button class="btn ghost edit-only" onclick="removeJob('+i+')">Remove</button></div></div>'}).join('')||'<p class="small">Queue is empty.</p>';
 document.getElementById('statQueue').textContent=JOBS.length;applyRole()}
+function previewJob(i){var j=JOBS[i];if(j)preview('Render preview',esc(j[0])+' — settings, captions and loudness checked before rendering.')}
 function queueRender(name,silent,cost){if(cost===undefined)cost=10;if(cost>0&&!spend(cost,'Render queue'))return false;if(cost===0&&!canEdit())return false;
 markCheck('render');JOBS.push([name,"Wan 2.2 · 1080p"]);renderJobs();if(!silent){toast('Queued: '+name+' — starts when GPU/API is connected')} }
 function removeJob(i){if(!canEdit())return;JOBS.splice(i,1);renderJobs()}
@@ -605,19 +825,20 @@ toast('Connection details found — worker handshake happens from your GPU/API s
 /* library */
 var LIB=[["The Brave Little Lighthouse","Episode · 12 min · Ready","#ffb703","#ff6b5e","🗼","Owned"],["Gentle Piano Loop","Music · Pixabay licence saved","#00a99d","#6c5ce7","🎹","Licensed"],["Rainbow Classroom Pin","Pinterest inspiration","#ef476f","#ffb703","📌","Rights unconfirmed"],["ABC Animal Parade","Episode · 30 min · Rendering queue","#6c5ce7","#00a99d","🦁","Owned"],["Ocean Waves SFX","Sound · free library","#00a99d","#ffb703","🌊","Licensed"],["Castle Moodboard Pin","Pinterest inspiration","#ff6b5e","#6c5ce7","🏰","Rights unconfirmed"]];
 function renderLib(){document.getElementById('libGrid').innerHTML=(LIB.length?'':'<div class="card"><h3>Library is empty</h3><p class="small">Rendered episodes, licensed music and confirmed media will live here.</p></div>')+LIB.map(function(l,i){var blocked=l[5]==='Rights unconfirmed';
-return '<div class="card scene"><div class="art">'+art(l[2],l[3],l[4])+'</div><div class="body"><h3>'+l[0]+'</h3><p class="small">'+l[1]+'</p><span class="pill">'+(blocked?'⚠️ ':'✅ ')+l[5]+'</span>'+(blocked?'<div style="margin-top:10px"><button class="btn sun edit-only" onclick="confirmRights('+i+')">I own / licensed this</button><p class="small">Blocked from render &amp; publish until confirmed.</p></div>':'')+'</div></div>'}).join('')}
+return '<div class="card scene"><div class="art">'+art(l[2],l[3],l[4])+'</div><div class="body"><h3>'+esc(l[0])+'</h3><p class="small">'+esc(l[1])+'</p><span class="pill">'+(blocked?'⚠️ ':'✅ ')+esc(l[5])+'</span>'+(blocked?'<div style="margin-top:10px"><button class="btn sun edit-only" onclick="confirmRights('+i+')">I own / licensed this</button><p class="small">Blocked from render &amp; publish until confirmed.</p></div>':'')+'</div></div>'}).join('')}
 function confirmRights(i){if(!canEdit())return;LIB[i][5]='Licensed';renderLib();toast('Rights confirmed and saved to Library ✓')}
 /* series */
 function planSeries(){if(!spend(3,'Series planning'))return;var name=document.getElementById('seriesName').value||'Series';var lessons=["Sharing the last berry","Saying sorry first","Trying again after a wobble","Helping a new friend feel welcome"];
 document.getElementById('seriesList').innerHTML=lessons.map(function(l,i){return '<div class="job"><b>'+esc(name)+' · Ep '+(i+1)+'</b><span class="small">'+l+' · '+document.getElementById('seriesLen').value+' · hook + recap song</span></div>'}).join('');
 toast('Next 4 episodes planned ('+document.getElementById('seriesCadence').value+'/week)')}
 /* publish */
-function publishPreview(){preview('Post preview — '+document.getElementById('pubChannel').value,'<b>'+esc(document.getElementById('pubTitle').value)+'</b><br>Made for kids: '+document.getElementById('kidsToggle').textContent+' · Captions on · Thumbnail: Lulu + big title text')}
+function publishPreview(){preview('Post preview — '+document.getElementById('pubChannel').value,'<b>'+esc(document.getElementById('pubTitle').value)+'</b><br>'+esc(document.getElementById('pubDesc').value)+'<br>Made for kids: '+document.getElementById('kidsToggle').textContent+' · Captions on · Thumbnail: main character + big title text'+(RIGHTS_PENDING?'<br>⚠️ Pinterest rights unconfirmed — scheduling is blocked until confirmed.':''))}
 function schedulePost(){var ch=document.getElementById('pubChannel').value;var fb=document.getElementById('fbUrl').value.trim();
 if(ch==='Facebook Page'&&!/^https:\/\/(www\.)?facebook\.com\/.+/.test(fb)){toast('Facebook needs the full Page URL (https://www.facebook.com/YourPage) — not a handle.');return}
+if(RIGHTS_PENDING){toast('Pinterest rights unconfirmed — confirm rights in Saved ideas / Library before scheduling.');go('ideas');return}
 if(document.getElementById('rightsToggle').textContent.trim()!=='On'){toast('Confirm media/Pinterest rights first — unconfirmed media cannot be scheduled.');return}
 var when=document.getElementById('pubWhen').value||'next available slot';
-document.getElementById('scheduled').innerHTML='<div class="job"><b>'+esc(document.getElementById('pubTitle').value)+'</b><span class="small">'+ch+' · '+esc(when)+' · preview approved</span></div>';
+document.getElementById('scheduled').innerHTML='<div class="job"><b>'+esc(document.getElementById('pubTitle').value)+'</b><span class="small">'+ch+' · '+esc(when)+' · preview approved</span><p class="small">'+esc(document.getElementById('pubDesc').value)+'</p></div>';
 markCheck('publish');toast('Scheduled on '+ch+' ✓ (connect the channel in Config to post for real)')}
 /* money */
 document.getElementById('plans').innerHTML=Object.keys(PLANS).map(function(k){var p=PLANS[k];
@@ -629,9 +850,270 @@ document.getElementById('revOut').innerHTML='Estimated ad revenue: <b>€'+Math.
 function testConn(){var gpu=document.getElementById('cfgGpu').value.trim();
 document.getElementById('connOut').textContent=gpu?('Endpoint saved: '+gpu+' — start your local Wan 2.2 / LTX-2.5 worker there, then start the Render Queue. Aura does not fake a successful render.'):'No GPU endpoint entered and no video API key — renders stay queued. Add an endpoint (e.g. your local ComfyUI/Wan worker) or a key.';
 toast(gpu?'Endpoint saved':'Still not connected — queue stays honest')}
-function exportWs(){var data={app:'Aura Animation Studio',account:{name:currentAccount.name,email:currentAccount.email,workspace:currentAccount.workspace},plan:currentPlan,role:currentRole,niche:niche,creditsUsed:used,checklist:checklist,characters:CHARS.map(function(c){return c[0]}),jobs:JOBS,exported:new Date().toISOString()};
+function exportWs(){var data={app:'Aura Animation Studio',account:{name:currentAccount.name,email:currentAccount.email,workspace:currentAccount.workspace},plan:currentPlan,role:currentRole,niche:niche,creditsUsed:used,checklist:checklist,characters:CHARS,scenes:SCENES,custom:CUSTOM,stories:STORIES,savedIdeas:SAVED_IDEAS,jobs:JOBS,library:LIB,board:BOARD,exported:new Date().toISOString()};
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='aura-workspace.json';a.click();toast('Workspace exported')}
-function importWs(input){var f=input.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);if(d.plan&&PLANS[d.plan]){currentPlan=d.plan;currentAccount.plan=d.plan}if(d.role){currentRole=d.role;currentAccount.role=d.role}if(d.niche){niche=d.niche;syncNicheChips()}applyAccountUI();toast('Workspace imported ✓')}catch(e){toast('That file is not a valid Aura workspace JSON')}})}
+function importWs(input){var f=input.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);
+function str(v,max){return typeof v==='string'?v.slice(0,max||300):''}
+function tuples(v,n){return Array.isArray(v)?v.filter(Array.isArray).slice(0,200).map(function(r){var o=[];for(var i=0;i<n;i++)o.push(str(r[i],600));return o}):null}
+function objs(v,fields){return Array.isArray(v)?v.filter(function(x){return x&&typeof x==='object'}).slice(0,200).map(function(x){var o={};fields.forEach(function(k){o[k]=k==='mins'?(+x[k]||12):(k==='rightsPending'?!!x[k]:str(x[k],600))});return o}):null}
+if(d.plan&&PLANS[d.plan]){currentPlan=d.plan;currentAccount.plan=d.plan}
+if(['Creator','Editor','Viewer'].indexOf(d.role)>-1){currentRole=d.role;currentAccount.role=d.role}
+if(typeof d.niche==='string'&&d.niche)niche=str(d.niche,120);
+if(d.custom&&typeof d.custom==='object'){CUSTOM={niches:objs(d.custom.niches,['name','audience','keywords','tone'])||[],
+styles:objs(d.custom.styles,['name','look','palette','camera'])||[],
+series:objs(d.custom.series,['name','cadence','length','arc'])||[]}}
+var st=objs(d.stories,['title','niche','moral','mins','seed','style','series','characters','ending','rightsPending']);if(st)STORIES=st;
+var si=objs(d.savedIdeas,['title','niche','source','url','rights']);
+if(si)SAVED_IDEAS=si.map(function(x){if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be|pinterest\.[a-z.]+)\//.test(x.url))x.url='';return x});
+var ch=tuples(d.characters,7);if(ch&&ch.length)CHARS=ch;
+var sc=tuples(d.scenes,5);if(sc)SCENES=sc;
+var jb=tuples(d.jobs,2);if(jb)JOBS=jb;
+var lb=tuples(d.library,6);if(lb)LIB=lb;
+if(d.board&&typeof d.board==='object'){var nb={};Object.keys(d.board).slice(0,12).forEach(function(k){nb[str(k,60)]=tuples(d.board[k],2)||[]});BOARD=nb}
+if(typeof d.creditsUsed==='number'&&isFinite(d.creditsUsed))used=Math.max(0,Math.min(100000,d.creditsUsed));
+applyAccountUI();toast('Workspace imported ✓ — custom niches, characters, stories and ideas restored')}catch(e){toast('That file is not a valid Aura workspace JSON')}})}
+/* custom studio: niches, styles, series */
+var BUILTIN_STYLES=["Pixar-style 3D storybook","Soft 2D storybook","Clay look","Watercolour bedtime"];
+var CUSTOM_FIELDS={niches:{name:'cnName',audience:'cnAudience',keywords:'cnKeywords',tone:'cnTone',save:'cnSave',list:'customNiches',label:'niche'},
+styles:{name:'csName',look:'csLook',palette:'csPalette',camera:'csCamera',save:'csSave',list:'customStyles',label:'style'},
+series:{name:'ceName',cadence:'ceCadence',length:'ceLength',arc:'ceArc',save:'ceSave',list:'customSeries',label:'series'}};
+function customSummary(kind,x){if(kind==='niches')return [x.audience,x.keywords,x.tone].filter(Boolean).join(' · ');
+if(kind==='styles')return [x.look,x.palette,x.camera].filter(Boolean).join(' · ');
+return [x.cadence?x.cadence+' episodes/week':'',x.length,x.arc].filter(Boolean).join(' · ')}
+function renderCustom(){Object.keys(CUSTOM_FIELDS).forEach(function(kind){var el=document.getElementById(CUSTOM_FIELDS[kind].list);if(!el)return;
+el.innerHTML=CUSTOM[kind].length?CUSTOM[kind].map(function(x,i){return '<div class="savedItem"><b>'+esc(x.name)+'</b>'+(customSummary(kind,x)?'<br><span class="small">'+esc(customSummary(kind,x))+'</span>':'')
++'<div class="rowBtns"><button class="btn teal edit-only" onclick="useCustom(\''+kind+'\','+i+')">Use</button>'
++'<button class="btn ghost edit-only" onclick="editCustom(\''+kind+'\','+i+')">✏️ Edit</button>'
++'<button class="btn ghost edit-only danger" onclick="deleteCustom(this,\''+kind+'\','+i+')">Delete</button></div></div>'}).join('')
+:'<p class="small">No custom '+CUSTOM_FIELDS[kind].label+' yet — create your own above and reuse it everywhere.</p>'});
+var ci=document.getElementById('customIdeas');
+if(ci)ci.innerHTML=SAVED_IDEAS.length?SAVED_IDEAS.map(savedIdeaCard).join(''):'<p class="small">No saved ideas yet — save one from Niches &amp; Viral Ideas.</p>';
+applyRole()}
+function syncCustomOptions(){function fill(id,opts,keep){var el=document.getElementById(id);if(!el)return;var cur=keep?el.value:'';
+el.innerHTML=opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('');
+if(cur&&opts.indexOf(cur)>-1)el.value=cur}
+var styles=BUILTIN_STYLES.concat(CUSTOM.styles.map(function(x){return x.name}));
+var series=['No series — standalone'].concat(CUSTOM.series.map(function(x){return x.name}));
+fill('storyStyle',styles,true);fill('autoStyle',styles,true);
+fill('storySeries',series,true);fill('autoSeries',series,true);
+fill('autoNiche',allNiches(),true);
+var an=document.getElementById('autoNiche');if(an&&allNiches().indexOf(niche)>-1)an.value=niche;
+populateAutoIdeas()}
+function clearCustomForm(kind){EDITING[kind]=-1;var f=CUSTOM_FIELDS[kind];
+Object.keys(f).forEach(function(k){if(['save','list','label'].indexOf(k)===-1){var el=document.getElementById(f[k]);if(el&&el.tagName!=='SELECT')el.value=''}});
+document.getElementById(f.save).textContent='Save '+f.label}
+function saveCustom(kind){if(!canEdit())return;var f=CUSTOM_FIELDS[kind];var obj={};
+Object.keys(f).forEach(function(k){if(['save','list','label'].indexOf(k)===-1)obj[k]=document.getElementById(f[k]).value.trim()});
+if(obj.name.length<3){toast('Name your custom '+f.label+' first (at least 3 characters)');return}
+var dup=CUSTOM[kind].some(function(x,i){return i!==EDITING[kind]&&x.name.toLowerCase()===obj.name.toLowerCase()});
+if(dup){toast('You already have a custom '+f.label+' with that name — edit it instead');return}
+if(EDITING[kind]>=0){CUSTOM[kind][EDITING[kind]]=obj;toast('Custom '+f.label+' “'+obj.name+'” updated ✓')}
+else{CUSTOM[kind].push(obj);toast('Custom '+f.label+' “'+obj.name+'” saved — reuse it in stories and AI automation ✓')}
+clearCustomForm(kind);renderCustom();syncCustomOptions();renderNicheChips();
+if(kind==='niches')pickNicheByName(obj.name)}
+function editCustom(kind,i){var x=CUSTOM[kind][i];if(!x)return;EDITING[kind]=i;var f=CUSTOM_FIELDS[kind];
+Object.keys(f).forEach(function(k){if(['save','list','label'].indexOf(k)===-1)document.getElementById(f[k]).value=x[k]||''});
+document.getElementById(f.save).textContent='Save changes';go('custom');document.getElementById(f.name).focus()}
+function deleteCustom(btn,kind,i){if(!canEdit())return;if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tap again to delete';return}
+var name=CUSTOM[kind][i].name;CUSTOM[kind].splice(i,1);if(EDITING[kind]===i)clearCustomForm(kind);
+renderCustom();syncCustomOptions();renderNicheChips();toast('Custom '+CUSTOM_FIELDS[kind].label+' “'+name+'” deleted')}
+function useCustom(kind,i){var x=CUSTOM[kind][i];if(!x)return;
+if(kind==='niches'){pickNicheByName(x.name);go('ideas');toast('Niche “'+x.name+'” active — search YouTube & Pinterest for it')}
+else if(kind==='styles'){document.getElementById('storyStyle').value=x.name;document.getElementById('autoStyle').value=x.name;go('story');toast('Style “'+x.name+'” applied to your story and AI automation')}
+else{document.getElementById('storySeries').value=x.name;document.getElementById('autoSeries').value=x.name;
+document.getElementById('seriesName').value=x.name;if(x.cadence)document.getElementById('seriesCadence').value=x.cadence;
+go('series');toast('Series “'+x.name+'” loaded in Series Automation')}}
+
+/* saved stories CRUD */
+function storyFromForm(){return {title:document.getElementById('storyTitle').value.trim(),niche:document.getElementById('storyNiche').value.trim(),
+moral:document.getElementById('storyMoral').value.trim(),mins:+document.getElementById('storyMins').value||12,
+seed:document.getElementById('storySeed').value.trim(),style:document.getElementById('storyStyle').value,
+series:document.getElementById('storySeries').value,characters:document.getElementById('storyCharacters').value.trim(),
+ending:document.getElementById('storyEnding').value.trim(),rightsPending:RIGHTS_PENDING}}
+function saveStory(){if(!canEdit())return;var st=storyFromForm();
+if(st.title.length<3){toast('Give your story a title first');return}
+if(editingStory>=0){STORIES[editingStory]=st;toast('Story “'+st.title+'” updated ✓')}
+else{STORIES.unshift(st);toast('Story “'+st.title+'” saved — load and reuse it any time ✓')}
+markCheck('story');renderStories();renderCustom()}
+function renderStories(){var html=STORIES.length?STORIES.map(function(st,i){
+return '<div class="savedItem"><b>'+esc(st.title)+'</b><br><span class="small">'+esc(st.niche)+' · '+st.mins+' min · '+esc(st.style||'')+(st.series&&st.series.indexOf('No series')!==0?' · '+esc(st.series):'')+(st.characters?' · Cast: '+esc(st.characters):'')+(st.rightsPending?' · ⚠️ Pinterest rights unconfirmed':'')+'</span>'
++(st.seed?'<br><span class="small">'+esc(st.seed)+'</span>':'')
++'<div class="rowBtns"><button class="btn teal edit-only" onclick="loadStory('+i+')">Load / edit</button>'
++'<button class="btn sun edit-only" onclick="automateStory('+i+')">🤖 AI automate</button>'
++'<button class="btn ghost edit-only" onclick="duplicateStory('+i+')">Duplicate</button>'
++'<button class="btn ghost edit-only danger" onclick="deleteStory(this,'+i+')">Delete</button></div></div>'}).join('')
+:'<p class="small">No saved stories yet. Write your own and press “Save my story”, or save one from AI automation.</p>';
+['savedStories','customStories'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=html});applyRole()}
+function loadStory(i){var st=STORIES[i];if(!st)return;editingStory=i;RIGHTS_PENDING=!!st.rightsPending;
+document.getElementById('storyTitle').value=st.title;document.getElementById('storyNiche').value=st.niche;
+document.getElementById('storyMoral').value=st.moral;document.getElementById('storyMins').value=st.mins;
+document.getElementById('storySeed').value=st.seed;document.getElementById('storyCharacters').value=st.characters||'';
+document.getElementById('storyEnding').value=st.ending||'';
+if(st.style)document.getElementById('storyStyle').value=st.style;
+if(st.series)document.getElementById('storySeries').value=st.series;
+document.getElementById('storySaveBtn').textContent='💾 Save changes';
+niche=st.niche;renderNicheChips();updateSearchLinks();go('story');toast('Loaded “'+st.title+'” — edit and save changes, or automate it with AI')}
+function duplicateStory(i){if(!canEdit())return;var copy=JSON.parse(JSON.stringify(STORIES[i]));copy.title=copy.title+' (copy)';
+STORIES.splice(i+1,0,copy);renderStories();renderCustom();toast('Story duplicated')}
+function deleteStory(btn,i){if(!canEdit())return;if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tap again to delete';return}
+var t=STORIES[i].title;STORIES.splice(i,1);if(editingStory===i)clearStoryForm();renderStories();renderCustom();toast('Story “'+t+'” deleted')}
+function clearStoryForm(){editingStory=-1;RIGHTS_PENDING=false;
+document.getElementById('storyTitle').value='';document.getElementById('storyMoral').value='';
+document.getElementById('storySeed').value='';document.getElementById('storyCharacters').value='';
+document.getElementById('storyEnding').value='';document.getElementById('storySaveBtn').textContent='💾 Save my story';
+document.getElementById('outline').innerHTML='<p class="small">Write your own story, save it, generate an outline, or send it to AI automation.</p>'}
+function hashtagsFor(nicheName,title){function tag(t){return '#'+String(t).replace(/[^a-zA-Z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(function(w){return w[0].toUpperCase()+w.slice(1)}).join('')}
+return [tag(nicheName),'#KidsStory','#AnimatedStory','#BedtimeStory','#KidsAnimation',tag(title.split('—')[0])].filter(function(v,i,a){return v.length>2&&a.indexOf(v)===i}).join(' ')}
+
+/* AI story automation */
+var AUTO_MODE='semi',AUTO_RESULT=null;
+function setAutoMode(m){AUTO_MODE=m;document.querySelectorAll('#autoModes .modeBtn').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)})}
+function autoSourceChange(){var v=document.getElementById('autoSource').value;
+document.getElementById('autoIdea').disabled=v!=='idea';
+if(v==='idea'&&!SAVED_IDEAS.length)toast('No saved ideas yet — save one from Niches & Viral Ideas, or use your own prompt')}
+function populateAutoIdeas(){var el=document.getElementById('autoIdea');if(!el)return;
+el.innerHTML=SAVED_IDEAS.length?SAVED_IDEAS.map(function(x,i){return '<option value="'+i+'">'+esc(x.title)+' ('+esc(x.source)+')</option>'}).join(''):'<option value="">No saved ideas yet</option>';
+autoSourceChange()}
+function prefillAutomation(idea){document.getElementById('autoPrompt').value='Original animated story inspired by: '+idea.title+'. Write it in my own words with my own characters.';
+if(idea.niche){niche=idea.niche;var an=document.getElementById('autoNiche');if(an)an.value=idea.niche;renderNicheChips();updateSearchLinks()}
+var idx=SAVED_IDEAS.indexOf(idea);
+if(idx>-1){document.getElementById('autoSource').value='idea';populateAutoIdeas();document.getElementById('autoIdea').value=String(idx)}
+else document.getElementById('autoSource').value='prompt';
+RIGHTS_PENDING=idea.source==='Pinterest'&&idea.rights==='Rights unconfirmed';
+autoSourceChange();go('automation');toast('Idea loaded — pick fully automated, semi-auto or manual, then run AI automation')}
+function storyToAutomation(){var st=storyFromForm();
+document.getElementById('autoSource').value='prompt';
+document.getElementById('autoPrompt').value=(st.title?st.title+'. ':'')+st.seed+(st.moral?' Lesson: '+st.moral+'.':'')+(st.ending?' Ending: '+st.ending:'');
+document.getElementById('autoMins').value=st.mins;
+var an=document.getElementById('autoNiche');if(an&&allNiches().indexOf(st.niche)>-1)an.value=st.niche;
+if(st.style)document.getElementById('autoStyle').value=st.style;
+if(st.series)document.getElementById('autoSeries').value=st.series;
+autoSourceChange();go('automation');toast('Your story is loaded — pick a mode and run AI automation')}
+function automateStory(i){loadStory(i);storyToAutomation()}
+function renderAutoSteps(){var el=document.getElementById('autoSteps');if(!el)return;
+var names=['Idea','Outline & chapters','Characters, scenes & dialogue','Storyboard','Automatic editor','Preview','Render queue'];
+var stage=AUTO_RESULT?AUTO_RESULT.stage:0;
+el.innerHTML=names.map(function(n,i){var step=i;var cls=stage>step||(AUTO_RESULT&&stage>=6&&step===6)?'done':(AUTO_RESULT&&stage===step?'now':'');
+return '<span class="step '+cls+'">'+(cls==='done'?'✓ ':'')+n+'</span>'}).join('')}
+function runAutomation(){if(!canEdit())return;
+var source=document.getElementById('autoSource').value;
+var mins=Math.max(5,Math.min(60,+document.getElementById('autoMins').value||12));
+if(mins>planCap().maxMins){toast(currentPlan+' plan cap: episodes up to '+planCap().maxMins+' minutes. Upgrade in Monetization for longer episodes.');document.getElementById('autoMins').value=planCap().maxMins;go('money');return}
+var prompt=document.getElementById('autoPrompt').value.trim(),idea=null;
+var nicheName=document.getElementById('autoNiche').value||niche;
+if(source==='idea'){var idx=+document.getElementById('autoIdea').value;idea=SAVED_IDEAS[idx];
+if(!idea){toast('Save an idea first, or switch to “My own prompt”');return}
+prompt='Original animated story inspired by: '+idea.title+'. Write it in my own words with my own characters.';nicheName=idea.niche||nicheName;
+RIGHTS_PENDING=idea.source==='Pinterest'&&idea.rights==='Rights unconfirmed'}
+else if(source==='niche'){var cn=CUSTOM.niches.filter(function(x){return x.name===nicheName})[0];
+prompt='An original '+nicheName+' animated story'+(cn&&cn.keywords?' about '+cn.keywords:'')+(cn&&cn.tone?', tone: '+cn.tone:'')+'.';RIGHTS_PENDING=false}
+else if(prompt.length<12){toast('Write a short prompt first — one or two sentences is enough');return}
+if(!spend(8,'AI story automation'))return;
+markCheck('niche');markCheck('story');niche=nicheName;renderNicheChips();updateSearchLinks();
+var cast=CHARS.slice(0,3).map(function(c){return {name:c[0],look:c[4],voice:c[5],isNew:false}});
+if(cast.length<3){var invented=[{name:'Pip',look:'Small brave fox, coral scarf, teal boots',voice:'Warm young narrator (Kokoro)',isNew:true},
+{name:'Milo',look:'Tiny mouse inventor, round glasses, yellow overalls',voice:'Cheerful child voice (Piper)',isNew:true},
+{name:'Nina',look:'Friendly night train, star lamp, navy paint',voice:'Calm bedtime voice (Kokoro)',isNew:true}];
+invented.forEach(function(c){if(cast.length<3&&!cast.some(function(x){return x.name===c.name}))cast.push(c)})}
+var hero=cast[0].name,friend=cast[1].name,guide=cast[2].name;
+var seedLine=prompt.replace(/\s+/g,' ').slice(0,220);
+var chaptersCount=Math.max(1,Math.round(mins/5));
+var beatNames=['Opening hook','Meet the friends','The problem grows','Song & try again','The kind choice','Celebration','Recap song','Bonus game','Bedtime wind-down','Finale','Encore song','Goodbye & tease'];
+var beats=['Hook in the first 15 seconds: '+seedLine,hero+' meets '+friend+' and names the big feeling','First try — it almost works, then a gentle setback','Song break: sing the lesson together so kids can join in',guide+' helps '+hero+' see a kinder way','The kind choice that fixes it — '+hero+' does the brave thing','Celebration with every friend, recap song','Gentle goodbye and a tease for the next episode'];
+var chapters=[];for(var i=0;i<chaptersCount;i++)chapters.push({title:'Chapter '+(i+1)+' · '+(i*5)+':00 — '+beatNames[i%beatNames.length],beat:beats[i%beats.length]});
+var sceneCount=Math.min(15,Math.max(6,chaptersCount*3));
+var glyphs=['🗼','🐭','🎵','🚂','✨','🌙','🦊','⭐','🌈','🎈'];
+var colors=[['#6c5ce7','#171a3d'],['#00a99d','#ffb703'],['#ffb703','#ef476f'],['#ef476f','#6c5ce7'],['#ff6b5e','#00a99d'],['#00a99d','#6c5ce7']];
+var lines=[hero+': “We can do this — together!”',friend+': “I have an idea. Hold on tight!”',guide+': “Small steps, kind hearts. That is the way.”',hero+': “I was scared, but helping feels brave.”','Everyone: “Shine together, shine together!”',friend+': “We did it! Sing it with us!”'];
+var scenes=[];for(var j=0;j<sceneCount;j++){var ch=chapters[Math.floor(j/3)%chapters.length];
+scenes.push({title:(j+1)+' · '+beatNames[Math.floor(j/3)%beatNames.length],desc:ch.beat,dialogue:lines[j%lines.length],c1:colors[j%colors.length][0],c2:colors[j%colors.length][1],glyph:glyphs[j%glyphs.length]})}
+var titles=[hero+' and the Big Kind Choice | '+mins+'-Minute Kids Story',
+'The Day '+hero+' Almost Gave Up — '+nicheName+' Story for Kids',
+hero+', '+friend+' & '+guide+': A '+document.getElementById('autoTone').value+' Adventure'];
+AUTO_RESULT={title:titles[0],titles:titles,hashtags:hashtagsFor(nicheName,titles[0]),prompt:prompt,niche:nicheName,mins:mins,
+age:document.getElementById('autoAge').value,tone:document.getElementById('autoTone').value,
+style:document.getElementById('autoStyle').value,series:document.getElementById('autoSeries').value,
+chapters:chapters,scenes:scenes,characters:cast,mode:AUTO_MODE,stage:1,previewViewed:false,previewApproved:false,rightsPending:RIGHTS_PENDING};
+if(AUTO_MODE==='full'){loadAutoStoryboard();loadAutoEditor();AUTO_RESULT.stage=4;renderAuto();
+autoPreview();toast('Fully automated draft ready — preview gate: approve the preview before it can render or post')}
+else{renderAuto();toast(AUTO_MODE==='semi'?'AI draft ready — approve the outline to continue':'Outline ready — manual mode: edit, then push each stage yourself')}}
+function loadAutoStoryboard(){if(!AUTO_RESULT)return;
+SCENES=AUTO_RESULT.scenes.map(function(sc){return [sc.title,sc.desc+' '+sc.dialogue,sc.c1,sc.c2,sc.glyph]});renderScenes()}
+function loadAutoEditor(){if(!AUTO_RESULT)return;var r=AUTO_RESULT;
+TRACKS=[['Video',r.chapters.map(function(c){return c.title.split('—')[1].trim()}),'#ff6b5e'],
+['Voice',['Narration','Dialogue','Song','Goodbye'],'#6c5ce7'],
+['Music',['Gentle piano','Lesson song','Warm strings','Lullaby'],'#00a99d'],
+['Captions',['Whisper SRT','Big friendly','Whisper SRT','End card'],'#ffb703'],
+['SFX',['Ambience','Lanterns','Cheers','Night crickets'],'#ef476f']];
+renderTimeline();
+document.getElementById('pubTitle').value=r.title;
+document.getElementById('pubDesc').value=r.prompt+'\n'+r.hashtags;
+document.getElementById('storyTitle').value=r.title.split('|')[0].trim();
+document.getElementById('storyNiche').value=r.niche;document.getElementById('storyMins').value=r.mins;
+document.getElementById('storySeed').value=r.prompt;
+document.getElementById('storyCharacters').value=r.characters.map(function(c){return c.name}).join(', ')}
+function advanceAuto(stage){if(!AUTO_RESULT||!canEdit())return;
+if(stage>=3)loadAutoStoryboard();
+if(stage>=4)loadAutoEditor();
+AUTO_RESULT.stage=Math.max(AUTO_RESULT.stage,stage);renderAuto();
+if(stage===3)toast('Scenes loaded into the Storyboard — approve or regenerate scene by scene');
+if(stage===4)toast('Loaded into the Automatic Editor and Publish — preview before rendering or posting')}
+function pickAutoTitle(i){if(!AUTO_RESULT)return;AUTO_RESULT.title=AUTO_RESULT.titles[i];
+AUTO_RESULT.hashtags=hashtagsFor(AUTO_RESULT.niche,AUTO_RESULT.title);
+if(AUTO_RESULT.stage>=4)loadAutoEditor();renderAuto()}
+function addAutoCharacters(){if(!AUTO_RESULT||!canEdit())return;var added=0;
+AUTO_RESULT.characters.forEach(function(c){if(!c.isNew)return;
+if(CHARS.some(function(x){return x[0]===c.name}))return;
+if(CHARS.length>=planCap().maxChars)return;
+CHARS.push([c.name,'⭐','#ef476f','#ffb703',c.look,c.voice,'Created by AI automation — edit me in Characters']);added++});
+renderChars();
+toast(added?added+' character(s) added to your cast — edit them in Characters':(CHARS.length>=planCap().maxChars?currentPlan+' plan character cap reached ('+planCap().maxChars+')':'Those characters are already in your cast'))}
+function autoSaveStory(){if(!AUTO_RESULT||!canEdit())return;var r=AUTO_RESULT;
+STORIES.unshift({title:r.title.split('|')[0].trim(),niche:r.niche,moral:'',mins:r.mins,seed:r.prompt,style:r.style,series:r.series,
+characters:r.characters.map(function(c){return c.name}).join(', '),ending:'Recap song and gentle goodbye',rightsPending:r.rightsPending});
+renderStories();renderCustom();toast('Automated story saved — reuse it from My saved stories')}
+function confirmAutoRights(){if(!AUTO_RESULT)return;AUTO_RESULT.rightsPending=false;RIGHTS_PENDING=false;
+SAVED_IDEAS.forEach(function(x){if(x.source==='Pinterest')x.rights='Rights confirmed — owned/licensed'});
+renderSavedIdeas();renderCustom();renderAuto();toast('Rights confirmed ✓ — render and publish are unblocked')}
+function autoPreview(){if(!AUTO_RESULT)return;AUTO_RESULT.previewViewed=true;markCheck('preview');
+preview('Automation preview — '+AUTO_RESULT.mins+' min','<b>'+esc(AUTO_RESULT.title)+'</b><br>'+esc(AUTO_RESULT.niche)+' · '+esc(AUTO_RESULT.style)+' · '+AUTO_RESULT.scenes.length+' scenes · '+AUTO_RESULT.chapters.length+' chapter(s)<br>'+esc(AUTO_RESULT.hashtags)+(AUTO_RESULT.rightsPending?'<br>⚠️ Pinterest rights unconfirmed — confirm before render or post.':'')+'<br>Approve the preview in the automation panel to unlock the render queue.');
+renderAuto()}
+function approveAutoPreview(){if(!AUTO_RESULT||!canEdit())return;
+if(!AUTO_RESULT.previewViewed){toast('Preview first — nothing renders or posts before you have seen it');autoPreview();return}
+AUTO_RESULT.previewApproved=true;AUTO_RESULT.stage=Math.max(AUTO_RESULT.stage,5);renderAuto();toast('Preview approved ✓ — you can now queue the render')}
+function autoQueueRender(){if(!AUTO_RESULT||!canEdit())return;
+if(AUTO_RESULT.rightsPending){toast('Pinterest rights unconfirmed — confirm rights before rendering');return}
+if(!AUTO_RESULT.previewApproved){toast('Preview and approve first — nothing renders before the preview gate');autoPreview();return}
+if(queueRender(AUTO_RESULT.title.split('|')[0].trim()+' — '+AUTO_RESULT.mins+' min')!==false){
+AUTO_RESULT.stage=6;renderAuto();go('render')}}
+function renderAuto(){renderAutoSteps();var out=document.getElementById('autoOut');if(!out)return;
+if(!AUTO_RESULT){out.innerHTML='<p class="small">Your automated draft will appear here.</p>';return}
+var r=AUTO_RESULT,modeName=r.mode==='full'?'Fully automated':(r.mode==='semi'?'Semi-auto approve':'Manual');
+var h='<span class="pill">'+modeName+'</span> <span class="pill">'+esc(r.niche)+'</span> <span class="pill">'+r.mins+' min · '+esc(r.age)+'</span>';
+h+='<h3 style="margin-top:12px">Title options</h3>'+r.titles.map(function(t,i){
+return '<div class="savedItem"><b>'+esc(t)+'</b><div class="rowBtns"><button class="btn '+(t===r.title?'teal':'ghost')+' edit-only" onclick="pickAutoTitle('+i+')">'+(t===r.title?'✓ Chosen':'Use this title')+'</button></div></div>'}).join('');
+h+='<p class="small">'+esc(r.hashtags)+'</p><p class="small">Style: '+esc(r.style)+(r.series&&r.series.indexOf('No series')!==0?' · Series: '+esc(r.series):'')+' · ≈'+(r.mins*130)+' narration words</p>';
+if(r.rightsPending)h+='<div class="notice">⚠️ Pinterest rights unconfirmed — this draft can be edited, but render and publish stay blocked until you confirm you own or licensed the pin/media.<div class="rowBtns"><button class="btn sun edit-only" onclick="confirmAutoRights()">✅ I own / licensed this</button></div></div>';
+h+='<h3 style="margin-top:16px">Outline &amp; chapters</h3><ol class="small" style="line-height:1.8">'
++r.chapters.map(function(c){return '<li><b>'+esc(c.title)+'</b> — '+esc(c.beat)+'</li>'}).join('')+'</ol>';
+if(r.stage<2)h+='<div class="rowBtns"><button class="btn primary edit-only" onclick="advanceAuto(2)">'+(r.mode==='manual'?'Reveal characters, scenes & dialogue':'✅ Approve outline — build scenes')+'</button></div>';
+if(r.stage>=2){h+='<h3 style="margin-top:16px">Characters</h3>'+r.characters.map(function(c){
+return '<div class="savedItem"><b>'+esc(c.name)+'</b>'+(c.isNew?' <span class="pill sampleTag">AI-created</span>':' <span class="pill">Your cast</span>')+'<br><span class="small">'+esc(c.look)+' · Voice: '+esc(c.voice)+'</span></div>'}).join('');
+h+='<div class="rowBtns"><button class="btn ghost edit-only" onclick="addAutoCharacters()">Add AI characters to my cast</button></div>';
+h+='<h3 style="margin-top:16px">Scenes &amp; dialogue ('+r.scenes.length+')</h3><ol class="small" style="line-height:1.8">'
++r.scenes.map(function(sc){return '<li><b>'+esc(sc.title)+'</b> — '+esc(sc.desc)+'<br><i>'+esc(sc.dialogue)+'</i></li>'}).join('')+'</ol>'}
+if(r.stage===2)h+='<div class="rowBtns"><button class="btn primary edit-only" onclick="advanceAuto(3)">'+(r.mode==='manual'?'Send scenes to storyboard':'✅ Approve scenes — build storyboard')+'</button></div>';
+if(r.stage>=3)h+='<p class="small">🎬 Storyboard loaded with '+r.scenes.length+' scenes. <button class="btn ghost" onclick="go(\'storyboard\')">Open storyboard</button></p>';
+if(r.stage===3)h+='<div class="rowBtns"><button class="btn primary edit-only" onclick="advanceAuto(4)">'+(r.mode==='manual'?'Send to automatic editor':'✅ Approve storyboard — load editor')+'</button></div>';
+if(r.stage>=4){h+='<p class="small">✂️ Automatic editor timeline, publish title, description and hashtags are loaded. <button class="btn ghost" onclick="go(\'editor\')">Open editor</button> <button class="btn ghost" onclick="go(\'publish\')">Publish / schedule</button></p>';
+h+='<h3 style="margin-top:16px">Preview gate</h3><p class="small">Preview before anything renders or posts — in every mode, including fully automated.</p><div class="rowBtns">'
++'<button class="btn ghost" onclick="autoPreview()">👀 Preview episode</button>'
++(r.previewApproved?'<span class="pill">✓ Preview approved</span>':'<button class="btn teal edit-only" onclick="approveAutoPreview()">Approve preview</button>')
++'<button class="btn primary edit-only" onclick="autoQueueRender()">Queue render (10 credits)</button></div>'}
+h+='<div class="rowBtns"><button class="btn sun edit-only" onclick="autoSaveStory()">💾 Save as my story</button>'
++'<button class="btn ghost" onclick="go(\'story\')">Edit in Create Story</button></div>';
+out.innerHTML=h;applyRole()}
+
 /* init */
-applyAccountUI();go('dashboard');searchIdeas(true);movePlayhead(90);showAuth('signup');
+renderNicheChips();updateSearchLinks();applyAccountUI();go('dashboard');movePlayhead(90);showAuth('signup');
 </script></body></html>
